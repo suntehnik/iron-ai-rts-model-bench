@@ -1,0 +1,34 @@
+{
+  "url": "http://127.0.0.1:8080",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cases": [
+    {
+      "attempt": 1,
+      "pageErrors": [],
+      "failedLocalResponses": [],
+      "externalRequestsBlocked": [],
+      "pressStart": true,
+      "canvasVisible": true,
+      "http": 200,
+      "title": "Стальные умы — Steel Minds",
+      "commandSubmitted": true,
+      "proposalControlEnabled": true,
+      "proposalControlEnabledBefore": true,
+      "visibleTextAfterCommand": "292\n103\n0/200\n4/80\nУровень 1: Учебный полигон\n0:00\n❚❚\n×1\n?\n≡\nКонструктор\nТактика\nПроизводство\nПРОЧНОСТЬ\n80 → 224\nОГНЕВАЯ МОЩЬ\n24 → 34\nДАЛЬНОСТЬ\n8 → 12\nСКОРОСТЬ\n7 → 5\nОБЗОР\n24 → 20\nМАССА\n67/70 → 142/140\nЭНЕРГИЯ\n4/20 → 6/20\nОБЪЁМ\n6/6 → 7/10\nПредложение агента: Среднее · Пушка · Стандартная · Колёса\nЦена 119m/60c/ (+113%) · Сборка 9.7s\nпоставил более крупное шасси\nПодтвердить партию (5)\nВзять за основу\nСреднее · Пушка · Стандартная · Колёса · поставил более крупное шасси\nСначала подтвердите партию\nОтправить\nЛокальный интерпретатор (без сети)\nРасходы AI: 0.02/20\nБаланс монет: 99.98\nВызовы: 1\nТокены: 952/40\nЗадержка: 2ms\nПредложение агента → Подтвердить партию"
+    },
+    {
+      "attempt": 2,
+      "pageErrors": [],
+      "failedLocalResponses": [],
+      "externalRequestsBlocked": [],
+      "pressStart": true,
+      "canvasVisible": true,
+      "http": 200,
+      "title": "Стальные умы — Steel Minds",
+      "asrHttp": 404
+    }
+  ]
+}

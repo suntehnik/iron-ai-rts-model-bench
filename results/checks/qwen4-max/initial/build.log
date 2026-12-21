@@ -1,0 +1,18 @@
+
+> robofront@0.1.0 build
+> node scripts/build.mjs
+
+
+  dist/bundle.js      174.8kb
+  dist/bundle.js.map  310.9kb
+
+⚡ Done in 29ms
+
+  dist/sim.mjs  72.2kb
+
+⚡ Done in 12ms
+
+  dist/llm.mjs  24.8kb
+
+⚡ Done in 3ms
+build ok

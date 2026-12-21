@@ -1,0 +1,24 @@
+
+> iron-directive@1.0.0 test:engine
+> node --experimental-strip-types tests/engine.test.ts
+
+--- Running Engine & Section 8/11 Mechanics Tests ---
+PASS: Robot physical constraints (mass/speed/power/volume/stability/T2 lab gate)
+PASS: Section 8 core loop (metal harvested=881, start=249.73, upgraded bots=1)
+PASS: Terrain generator connectivity, clearance & crystal placement (Levels 1..8)
+PASS: Terrain rules (forest blocks LOS, rock allows LOS, swamp slows x0.5/x0.4)
+PASS: Worker construction (frame, 2-worker x1.6, 75% cancel refund, completion)
+PASS: Crystals auto-harvest (25) & Radar exact intel
+ALL ENGINE TESTS PASSED!
+
+> iron-directive@1.0.0 test:llm
+> node --experimental-strip-types tests/llm-fixtures.test.ts
+
+--- Running Isolated LLM Fixture & Section 5/10 Contract Tests ---
+PASS: Compact LLM prompts stay well under 4096-token budget (RU & EN)
+PASS: Brief +25% cost cap compromise verified (costScore 168 -> 204, note="усиленная лобовая + пушка превышают лимит +25% — предложена композитная броня в рамках бюджета")
+PASS: Invalid LLM output safely caught & compromised by deterministic engine validator
+PASS: All 8 fixed LLM fixtures validated offline
+PASS: LLM caching & zero double-charge verified
+PASS: AI Coin ledger (4 services), error no-charge, and match limit fallback verified
+PASS: Multilingual RU/EN/IT structured agent commands verified

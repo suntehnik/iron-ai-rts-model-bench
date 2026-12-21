@@ -1,0 +1,62 @@
+[
+  {
+    "implementation": "gpt-astra-codex",
+    "stage": "initial",
+    "published_files": 32,
+    "source_archive_sha256": "a3945e07d017022c1ae172ca8d275670e5ca0bfea5668887e26a1e9e78a3716a"
+  },
+  {
+    "implementation": "gpt-astra-codex",
+    "stage": "revised",
+    "published_files": 35,
+    "source_archive_sha256": "b2538d4bc8e599f667dfea2aec2fc9bfcdc1704f5c2ce259688148f364b86b6a"
+  },
+  {
+    "implementation": "gpt-sol-codex",
+    "stage": "initial",
+    "published_files": 34,
+    "source_archive_sha256": "a9d7d9b06e4fd69bb46103eb48f912135973e0b05fa3d1a82756758aa1c159a0"
+  },
+  {
+    "implementation": "gpt-sol-codex",
+    "stage": "revised",
+    "published_files": 34,
+    "source_archive_sha256": "327f8d9ebe0807c8b39107f5adb714098f6b240606ba632977fbaf1d14a97859"
+  },
+  {
+    "implementation": "deepseek-flash-1214",
+    "stage": "initial",
+    "published_files": 29,
+    "source_archive_sha256": "54f793d25d3b4569f36176ab98a80407e4477e7cc55544b2d19f89d211ca45f5"
+  },
+  {
+    "implementation": "glm-5.4",
+    "stage": "initial",
+    "published_files": 33,
+    "source_archive_sha256": "a6507631bf239fa015f6eb125a5df5fcb7f76d63fb2177d5f779ec165b043396"
+  },
+  {
+    "implementation": "qwen4-max",
+    "stage": "initial",
+    "published_files": 42,
+    "source_archive_sha256": "02ed9b9b8d8954056d693092ae3907027b7b485c9701b90a4ee93c795dc88ed2"
+  },
+  {
+    "implementation": "claude-sonnet",
+    "stage": "initial",
+    "published_files": 54,
+    "source_archive_sha256": "e6047ee77d5dfc5220e4bb778abaaceb6870f8f91a1a70e99115fbd5496f631f"
+  },
+  {
+    "implementation": "gemini-carbon",
+    "stage": "initial",
+    "published_files": 33,
+    "source_archive_sha256": "a30545441c3f2fbb7e9b93923b8b71316fc98fc07a4f206fd8bc2824163ef169"
+  },
+  {
+    "implementation": "gemini-neon",
+    "stage": "initial",
+    "published_files": 39,
+    "source_archive_sha256": "8bac8b23354fa7d232c3a8c9dae0e2533e2d69edfc6de798de70fa9463d5fd0c"
+  }
+]

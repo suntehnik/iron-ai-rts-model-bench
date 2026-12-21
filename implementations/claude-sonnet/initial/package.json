@@ -1,0 +1,28 @@
+{
+  "name": "robot-front",
+  "version": "0.1.0",
+  "description": "Warcraft-like RTS: GenAI agents design and command combat robots (voice/text instructions -> validated structured actions)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "bash scripts/setup-deps.sh",
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "node server/server.mjs",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "balance": "node scripts/balance.ts",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "5.3.1",
+    "@fontsource/rubik": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

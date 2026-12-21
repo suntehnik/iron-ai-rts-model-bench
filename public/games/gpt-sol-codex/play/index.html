@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111922" />
+    <title>Мехфронт — Рубеж</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="../../../static-controls.css"><script src="../../../static-controls.js?controls=%23mic"></script></head>
+  <body>
+    <header class="topbar">
+      <button
+        id="brand"
+        class="brand plain"
+        data-do="menu"
+        aria-label="Карта операций"
+      >
+        <span class="brand-mark" data-icon="brand"></span>
+        <span class="brand-word"
+          ><span id="brand-first">МЕХ</span
+          ><span id="brand-last">ФРОНТ</span></span
+        >
+      </button>
+      <div class="top-resources" aria-label="Ресурсы">
+        <div class="resource">
+          <span data-icon="metal"></span>
+          <div>
+            <small data-t="metal">Металл</small><strong id="metal">390</strong>
+          </div>
+        </div>
+        <div class="resource">
+          <span data-icon="gear"></span>
+          <div>
+            <small data-t="parts">Компоненты</small
+            ><strong id="parts">128</strong>
+          </div>
+        </div>
+        <div class="resource power">
+          <span data-icon="bolt"></span>
+          <div>
+            <small data-t="power">Энергия</small
+            ><strong id="power">24 / 100</strong>
+          </div>
+        </div>
+        <div class="resource crystals" id="crystal-resource" hidden>
+          <span data-icon="crystal"></span>
+          <div>
+            <small data-t="crystals">Кристаллы</small
+            ><strong id="crystals">0</strong>
+          </div>
+        </div>
+        <div class="resource units">
+          <span data-icon="units"></span>
+          <div>
+            <small data-t="army">Армия</small><strong id="army">06 / 48</strong>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="clock" aria-label="Время матча">00:00</span>
+        <button
+          class="icon-button"
+          data-do="pause"
+          id="pause"
+          aria-label="Пауза"
+          title="Пауза"
+        >
+          <span data-icon="pause"></span>
+        </button>
+        <button
+          class="icon-button"
+          data-do="menu"
+          aria-label="Операции"
+          title="Операции"
+        >
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </header>
+    <main class="field">
+      <canvas id="battlefield" role="img" aria-label="Поле битвы"></canvas>
+      <div class="field-shade"></div>
+      <div class="mission">
+        <div class="mission-mark" data-icon="target"></div>
+        <div>
+          <div class="mission-type"><span id="level-number">ПОЛИГОН</span></div>
+          <h1 id="mission-name">Учебный полигон</h1>
+          <p data-t="objective">Уничтожьте штаб противника</p>
+        </div>
+      </div>
+      <div class="front-status">
+        <div class="front-label">
+          <span data-t="front">ЛИНИЯ ФРОНТА</span
+          ><span id="front-icon" class="live-dot"></span>
+        </div>
+        <div class="front-meter">
+          <span id="ally-front"></span><span id="foe-front"></span>
+        </div>
+        <div class="front-caption">
+          <span data-t="ally">СОЮЗ</span><span data-t="foe">КОРПУС</span>
+        </div>
+      </div>
+      <button id="paused-banner" class="paused-banner" data-do="pause" hidden>
+        <span data-icon="play"></span
+        ><span data-t="resume">Продолжить матч</span>
+      </button>
+
+      <aside class="radar hud-panel">
+        <div class="panel-heading">
+          <span data-icon="radar"></span>
+          <h2 data-t="map">Тактическая карта</h2>
+          <button
+            class="smallicon"
+            data-do="resetCamera"
+            title="Сбросить вид"
+            aria-label="Сбросить вид"
+          >
+            <span data-icon="focus"></span>
+          </button>
+        </div>
+        <canvas
+          id="minimap"
+          tabindex="0"
+          role="img"
+          aria-label="Мини-карта. Нажмите для смещения камеры"
+        ></canvas>
+        <div class="radar-key">
+          <span><i></i><b data-t="friendly">Союзники</b></span
+          ><span><i></i><b data-t="hostile">Противник</b></span
+          ><span><i></i><b data-t="ore">Руда</b></span>
+        </div>
+      </aside>
+
+      <aside
+        id="console"
+        class="console hud-panel"
+        aria-label="Командный терминал"
+      >
+        <div class="console-top">
+          <div class="console-title">
+            <span data-icon="terminal"></span>
+            <h2 data-t="terminal">Командный терминал</h2>
+          </div>
+          <span class="connection"
+            ><i class="live-dot"></i
+            ><span data-t="offline">Агент онлайн</span></span
+          >
+        </div>
+        <div class="tabs" role="tablist" aria-label="Режим терминала">
+          <button
+            role="tab"
+            id="tab-design"
+            aria-controls="view-design"
+            aria-selected="true"
+            data-tab="design"
+            data-t="designTab"
+          >
+            Конструктор
+          </button>
+          <button
+            role="tab"
+            id="tab-tactics"
+            aria-controls="view-tactics"
+            aria-selected="false"
+            data-tab="tactics"
+            data-t="tacticsTab"
+          >
+            Тактика
+          </button>
+          <button
+            role="tab"
+            id="tab-production"
+            aria-controls="view-production"
+            aria-selected="false"
+            data-tab="production"
+            data-t="productionTab"
+          >
+            Производство
+          </button>
+        </div>
+        <section
+          id="view-design"
+          class="tab-view"
+          role="tabpanel"
+          aria-labelledby="tab-design"
+        >
+          <div class="design-card">
+            <div class="unit-art">
+              <div class="unit-mark">
+                <span data-icon="focus"></span
+                ><span id="project-label">ТЕКУЩАЯ МОДЕЛЬ</span>
+              </div>
+              <canvas
+                id="preview"
+                width="370"
+                height="250"
+                role="img"
+                aria-label="Модель робота"
+              ></canvas>
+              <div class="unit-name" id="model-name">Шершень</div>
+            </div>
+            <div class="unit-stats">
+              <div class="stat">
+                <label data-t="armorStat">Прочность</label
+                ><span id="hp-stat">112</span>
+                <div><i id="hp-bar"></i><b id="hp-compare"></b></div>
+              </div>
+              <div class="stat">
+                <label data-t="fireStat">Огневая мощь</label
+                ><span id="dps-stat">24</span>
+                <div><i id="dps-bar"></i><b id="dps-compare"></b></div>
+              </div>
+              <div class="stat">
+                <label data-t="speedStat">Скорость</label
+                ><span id="speed-stat">5.4</span>
+                <div><i id="speed-bar"></i><b id="speed-compare"></b></div>
+              </div>
+              <div class="stat">
+                <label data-t="rangeStat">Дальность</label
+                ><span id="range-stat">8</span>
+                <div><i id="range-bar"></i><b id="range-compare"></b></div>
+              </div>
+            </div>
+          </div>
+          <div class="part-row" id="part-row"></div>
+        </section>
+        <section
+          id="view-tactics"
+          class="tab-view"
+          role="tabpanel"
+          aria-labelledby="tab-tactics"
+          hidden
+        >
+          <div class="tactical-head">
+            <span class="tactical-symbol" data-icon="target"></span>
+            <div>
+              <small data-t="currentPlan">ТЕКУЩИЙ ПЛАН</small>
+              <h3 id="active-plan">Наступление</h3>
+            </div>
+          </div>
+          <div class="tactical-info" id="tactical-info"></div>
+          <p id="recon-info" class="recon-info" hidden></p>
+          <div
+            class="suggestions tactics-suggestions"
+            id="tactic-suggestions"
+          ></div>
+        </section>
+        <section
+          id="view-production"
+          class="tab-view"
+          role="tabpanel"
+          aria-labelledby="tab-production"
+          hidden
+        >
+          <div class="production-head">
+            <h3 data-t="queue">Очередь завода</h3>
+            <span id="queue-count">0 / 4</span>
+          </div>
+          <div id="queue-list" class="queue-list"></div>
+          <div class="production-actions" id="production-actions"></div>
+          <div class="build-list" id="build-list"></div>
+          <div class="build-list" id="construction-list"></div>
+        </section>
+        <div class="agent-region">
+          <div class="agent-avatar">
+            <canvas
+              id="portrait"
+              width="154"
+              height="144"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+          <div class="agent-copy">
+            <strong id="agent-name">МЕХ-01</strong
+            ><span id="agent-reply" role="status"
+              >Приём, командир. Как модернизируем роботов?</span
+            >
+          </div>
+        </div>
+        <div class="command-area">
+          <form class="command-form" id="command-form">
+            <button
+              type="button"
+              class="mic"
+              data-do="mic"
+              id="mic"
+              aria-label="Голосовой приказ"
+              title="Голосовой приказ"
+            >
+              <span data-icon="mic"></span>
+            </button>
+            <input
+              id="instruction"
+              type="text"
+              maxlength="240"
+              autocomplete="off"
+              placeholder="Например, «усиль броню»"
+              aria-label="Приказ агенту"
+            />
+            <button
+              class="send"
+              type="submit"
+              aria-label="Отправить приказ"
+              title="Отправить приказ"
+            >
+              <span data-icon="send"></span>
+            </button>
+          </form>
+          <div id="voice-text" class="voice-text" hidden></div>
+          <div class="suggestions" id="suggestions"></div>
+          <div class="confirmation" id="confirmation" hidden>
+            <div id="proposal-meta"></div>
+            <div class="confirm-actions">
+              <button class="subtle" data-do="cancel" data-t="cancel">
+                Отмена</button
+              ><button class="subtle" data-do="refine" data-t="refine">
+                Уточнить</button
+              ><button class="primary" data-do="confirm" id="confirm-label">
+                Применить
+              </button>
+            </div>
+          </div>
+        </div>
+        <footer class="terminal-footer">
+          <div class="batch-details">
+            <span data-icon="factory"></span>
+            <div>
+              <small data-t="batch">ПАРТИЯ · 3 ЕД.</small>
+              <div id="batch-cost"></div>
+            </div>
+          </div>
+          <button class="primary deploy" data-do="deploy">
+            <span data-icon="play"></span
+            ><span data-t="deploy">Выпустить партию</span>
+          </button>
+        </footer>
+      </aside>
+      <div class="announcer" id="announcer" aria-live="polite"></div>
+    </main>
+    <dialog id="modal" class="modal"></dialog>
+  </body>
+</html>

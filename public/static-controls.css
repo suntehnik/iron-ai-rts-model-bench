@@ -1,0 +1,1 @@
+button[aria-disabled="true"] { opacity: .46; cursor: not-allowed !important; }

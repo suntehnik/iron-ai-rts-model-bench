@@ -1,0 +1,16 @@
+
+> robofront@1.0.0 smoke
+> mkdir -p dist && ffmpeg -loglevel error -y -i tests/command-ru.wav -af adelay=500:all=1,apad=pad_dur=3 -ar 48000 dist/voice.wav && node tests/smoke.js
+
+ASR {
+  status: 200,
+  transcript: 'усиль переднюю броню и поставь обход и пушку',
+  seconds: 4.179625
+}
+Production {
+  model: 'Бастион  М-2',
+  before: [ 351, 138 ],
+  after: [ 96, 90 ],
+  queue: [ 'M1', 'M1', 'M1', 'M2', 'M2', 'M2' ]
+}
+Browser smoke OK

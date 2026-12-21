@@ -1,0 +1,80 @@
+
+> iron-voice-frontline@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/russo-one-latin-ext-400-normal-CezFp_e4.woff2              4.34 kB
+dist/assets/russo-one-cyrillic-400-normal-BXZIn0h3.woff2               4.49 kB
+dist/assets/rubik-hebrew-400-normal-Dp0lvSRB.woff2                     5.32 kB
+dist/assets/rubik-hebrew-500-normal-B_5jqoVI.woff2                     5.41 kB
+dist/assets/rubik-hebrew-700-normal-Da14F88e.woff2                     5.45 kB
+dist/assets/roboto-condensed-vietnamese-400-normal-CPsdS8_S.woff       5.53 kB
+dist/assets/roboto-condensed-vietnamese-700-normal-BtNeb9D6.woff       5.60 kB
+dist/assets/russo-one-latin-ext-400-normal-BssN3Pxm.woff               5.91 kB
+dist/assets/russo-one-cyrillic-400-normal-rRbrNFRA.woff                6.28 kB
+dist/assets/rubik-cyrillic-ext-400-normal-D-KNTwvG.woff2               6.31 kB
+dist/assets/rubik-cyrillic-ext-700-normal-3CKVJqgg.woff2               6.46 kB
+dist/assets/rubik-cyrillic-ext-500-normal-DVRnamQw.woff2               6.49 kB
+dist/assets/rubik-hebrew-400-normal-BQDoxs6C.woff                      6.76 kB
+dist/assets/rubik-hebrew-700-normal-B2Hm7hpE.woff                      6.78 kB
+dist/assets/rubik-hebrew-500-normal--anb7y8_.woff                      6.83 kB
+dist/assets/russo-one-latin-400-normal-BfOuQF9V.woff2                  7.34 kB
+dist/assets/roboto-condensed-greek-400-normal-FabMgVmk.woff            7.46 kB
+dist/assets/roboto-condensed-greek-700-normal-89Up2Xly.woff            7.51 kB
+dist/assets/rubik-cyrillic-400-normal-C5G8_8ug.woff2                   7.87 kB
+dist/assets/rubik-cyrillic-700-normal-DFnztZBh.woff2                   7.90 kB
+dist/assets/rubik-cyrillic-500-normal-Didq2w9O.woff2                   7.92 kB
+dist/assets/roboto-condensed-vietnamese-700-normal-D35V1G0s.woff2      8.00 kB
+dist/assets/roboto-condensed-vietnamese-400-normal-0o1laQ-g.woff2      8.01 kB
+dist/assets/rubik-cyrillic-ext-400-normal-CTkTGo13.woff                8.18 kB
+dist/assets/rubik-cyrillic-ext-700-normal-CEbQMks9.woff                8.27 kB
+dist/assets/rubik-cyrillic-ext-500-normal-CnfIzV8i.woff                8.32 kB
+dist/assets/roboto-condensed-greek-400-normal-D5vBSIyg.woff2           9.56 kB
+dist/assets/roboto-condensed-greek-700-normal-DWMOA2VK.woff2           9.67 kB
+dist/assets/roboto-condensed-cyrillic-400-normal-Bgns473E.woff         9.69 kB
+dist/assets/rubik-cyrillic-700-normal-C_jxLOfU.woff                    9.87 kB
+dist/assets/rubik-cyrillic-400-normal-D5R8xuhl.woff                    9.88 kB
+dist/assets/rubik-cyrillic-500-normal-BH_pkKR0.woff                    9.92 kB
+dist/assets/roboto-condensed-cyrillic-700-normal-BGMkBBYx.woff        10.01 kB
+dist/assets/russo-one-latin-400-normal-CosRecV9.woff                  10.12 kB
+dist/assets/rubik-latin-ext-400-normal-BtzQ7olK.woff2                 10.63 kB
+dist/assets/rubik-latin-ext-500-normal-CKoAoPpD.woff2                 10.85 kB
+dist/assets/rubik-latin-ext-700-normal-D5I4eEgK.woff2                 10.85 kB
+dist/assets/roboto-condensed-cyrillic-400-normal-_T2aQlWs.woff2       11.80 kB
+dist/assets/roboto-condensed-cyrillic-700-normal-9RN-Z7cI.woff2       12.14 kB
+dist/assets/roboto-condensed-latin-ext-400-normal-DT8nEsYA.woff       12.54 kB
+dist/assets/roboto-condensed-latin-ext-700-normal-O6H_RRvN.woff       12.66 kB
+dist/assets/rubik-latin-ext-400-normal-E7wwwcV8.woff                  13.73 kB
+dist/assets/rubik-latin-ext-700-normal-CQ1www4I.woff                  13.89 kB
+dist/assets/rubik-latin-ext-500-normal-BUryUc8T.woff                  13.93 kB
+dist/assets/roboto-condensed-latin-ext-400-normal-OHaX69iP.woff2      13.96 kB
+dist/assets/roboto-condensed-latin-ext-700-normal-B004qtqu.woff2      14.23 kB
+dist/assets/roboto-condensed-cyrillic-ext-400-normal-WtM1l1qc.woff    15.35 kB
+dist/assets/roboto-condensed-cyrillic-ext-700-normal-CWPRiRXS.woff    15.56 kB
+dist/assets/roboto-condensed-cyrillic-ext-400-normal-DGo1Ayjq.woff2   17.03 kB
+dist/assets/rubik-arabic-400-normal-B6c_9tGI.woff2                    17.40 kB
+dist/assets/roboto-condensed-cyrillic-ext-700-normal-CTXjXnze.woff2   17.49 kB
+dist/assets/rubik-arabic-700-normal-DNWlnGaX.woff2                    17.66 kB
+dist/assets/rubik-arabic-500-normal-soGt7v5W.woff2                    17.69 kB
+dist/index.html                                                       18.79 kB │ gzip:  5.05 kB
+dist/assets/rubik-latin-400-normal-j0pmKyiQ.woff2                     18.93 kB
+dist/assets/rubik-latin-500-normal-1os41rQk.woff2                     19.03 kB
+dist/assets/rubik-latin-700-normal-D-tMm-eS.woff2                     19.11 kB
+dist/assets/roboto-condensed-latin-400-normal-D2e7XwB1.woff           19.57 kB
+dist/assets/roboto-condensed-latin-700-normal-BOl6B_hI.woff           19.73 kB
+dist/assets/roboto-condensed-latin-400-normal-BICmKrXV.woff2          20.82 kB
+dist/assets/roboto-condensed-latin-700-normal-DRbp0YnP.woff2          21.12 kB
+dist/assets/rubik-arabic-400-normal-Dci85dQr.woff                     22.30 kB
+dist/assets/rubik-arabic-500-normal-DNk3Rzpj.woff                     22.45 kB
+dist/assets/rubik-arabic-700-normal-BJDbbalN.woff                     22.49 kB
+dist/assets/rubik-latin-400-normal-BV1Ho3GG.woff                      23.92 kB
+dist/assets/rubik-latin-500-normal-LZYVHeqz.woff                      24.21 kB
+dist/assets/rubik-latin-700-normal-KHOtubUA.woff                      24.28 kB
+dist/assets/index-vYoI4W6j.css                                        37.46 kB │ gzip: 15.05 kB
+dist/assets/index-CuumxW2I.js                                        154.64 kB │ gzip: 49.32 kB
+
+✓ built in 419ms

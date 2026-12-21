@@ -1,0 +1,23 @@
+{
+  "name": "robofront",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "/opt/web-game/venv/bin/python server.py",
+    "test": "node --test --test-isolation=none tests/*.test.js",
+    "smoke": "mkdir -p dist && ffmpeg -loglevel error -y -i tests/command-ru.wav -af adelay=500:all=1,apad=pad_dur=3 -ar 48000 dist/voice.wav && node tests/smoke.js",
+    "build": "esbuild main.js --bundle --format=esm --charset=utf8 --outfile=dist/game.js && node build.js",
+    "balance": "node tests/balance.js",
+    "voice": "/opt/web-game/venv/bin/python tests/voice.py",
+    "verify": "STANDALONE=1 node tests/ui.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

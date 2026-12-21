@@ -1,0 +1,110 @@
+@font-face { font-family: 'Russo One'; src: url('assets/fonts/russo-one-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Russo One'; src: url('assets/fonts/russo-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-400-normal.woff2') format('woff2'); font-weight: 400; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-cyrillic-500-normal.woff2') format('woff2'); font-weight: 500; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-500-normal.woff2') format('woff2'); font-weight: 500; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-cyrillic-700-normal.woff2') format('woff2'); font-weight: 700; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-700-normal.woff2') format('woff2'); font-weight: 700; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0d1420; font-family: Rubik, sans-serif; color: #dfe8f2; }
+.hidden { display: none !important; }
+#game { position: absolute; inset: 0; cursor: grab; }
+#game:active { cursor: grabbing; }
+button { font-family: Rubik, sans-serif; background: #1b2739; color: #dfe8f2; border: 1px solid #33465f; border-radius: 7px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+button:hover:not(:disabled) { background: #253650; border-color: #3ee6ff; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: #0e7c73; border-color: #18a79b; font-weight: 500; }
+button.primary:hover:not(:disabled) { background: #18a79b; }
+button.big { font-size: 18px; padding: 10px 34px; font-family: 'Russo One'; }
+button.link { background: none; border: none; color: #3ee6ff; }
+select, input { font-family: Rubik, sans-serif; background: #101a2a; color: #dfe8f2; border: 1px solid #33465f; border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+.small { font-size: 11px; color: #9fb0c4; }
+.row { display: flex; gap: 6px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; }
+.row.center { justify-content: center; }
+.spacer { flex: 1; }
+.warn { color: #ffb347; }
+
+#topbar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; background: rgba(13,20,32,0.92); border: 1px solid #2a3a52; border-radius: 10px; padding: 7px 12px; z-index: 5; }
+.chip { display: flex; align-items: center; gap: 6px; background: #16223a; border-radius: 7px; padding: 4px 10px; font-weight: 500; font-size: 14px; }
+.chip .ico { color: #b8c4d4; } .chip .ico.en { color: #ffd23c; } .chip .ico.cry { color: #6fe8ff; } .chip .ico.coin { color: #ffd23c; }
+.chip .sub { font-size: 10px; color: #9fb0c4; }
+.chip.warn span:last-child { color: #ff8a5c; }
+#levelName { font-family: 'Russo One'; font-size: 13px; color: #5fd6c8; margin-left: 8px; }
+#gameTime { font-size: 13px; color: #9fb0c4; }
+.ctl { font-size: 13px; }
+
+#log { position: absolute; top: 62px; left: 12px; z-index: 4; font-size: 12px; color: #cfe0ef; text-shadow: 0 1px 3px #000; }
+#log div { margin: 2px 0; background: rgba(13,20,32,0.55); border-radius: 5px; padding: 2px 8px; width: fit-content; }
+.hint { position: absolute; top: 62px; right: 12px; z-index: 4; font-size: 12px; background: rgba(13,20,32,0.8); padding: 4px 10px; border-radius: 6px; color: #9fb0c4; }
+#pausedTag { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%); font-family: 'Russo One'; font-size: 42px; color: #3ee6ff; text-shadow: 0 2px 12px #000; z-index: 6; }
+
+#minimap { position: absolute; left: 12px; bottom: 12px; width: 220px; height: 132px; border: 2px solid #2a3a52; border-radius: 10px; background: #0d1420; z-index: 5; cursor: crosshair; }
+
+.panel { position: absolute; right: 12px; background: rgba(13,20,32,0.94); border: 1px solid #2a3a52; border-radius: 12px; padding: 10px 12px; z-index: 5; width: 380px; }
+#prodPanel { bottom: 386px; max-height: calc(100vh - 460px); overflow-y: auto; }
+#agentPanel { bottom: 12px; }
+.pHead { font-family: 'Russo One'; font-size: 13px; color: #5fd6c8; margin-bottom: 4px; }
+#buildGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 5px 0; }
+.buildBtn { display: flex; flex-direction: column; align-items: flex-start; padding: 5px 7px; font-size: 11px; }
+.buildBtn span { color: #9fb0c4; font-size: 10px; }
+.frameRow { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin: 3px 0; }
+#queueList { color: #ffd23c; }
+
+.agentHead { display: flex; gap: 8px; align-items: center; }
+#portrait { border-radius: 9px; border: 1px solid #2a3a52; }
+.agentTitle { flex: 1; } .agentTitle b { font-family: 'Russo One'; font-size: 13px; color: #5fd6c8; }
+#micBtn { font-size: 18px; width: 42px; height: 42px; border-radius: 50%; }
+#micBtn.active { background: #b0421c; border-color: #ff5a3c; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 12px #ff5a3c; } }
+#wave { background: #101a2a; border-radius: 6px; }
+.intel { color: #7ef0ff; margin: 4px 0 0; }
+.transcript { min-height: 18px; font-size: 12px; color: #ffd23c; margin: 6px 0 2px; }
+.reply { min-height: 30px; font-size: 12px; color: #cfe0ef; background: #101a2a; border-radius: 7px; padding: 6px 8px; margin-bottom: 5px; max-height: 64px; overflow-y: auto; }
+#instrInput { flex: 1; min-width: 120px; }
+
+.bars { margin: 6px 0; }
+.barRow { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 10px; letter-spacing: 0.5px; color: #9fb0c4; }
+.barRow span { width: 74px; }
+.track { position: relative; flex: 1; height: 10px; background: #101a2a; border-radius: 5px; overflow: hidden; }
+.fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 5px; transition: width 0.25s; }
+.fill.cur { background: #3ee6ff; }
+.fill.next { background: rgba(255,154,60,0.85); opacity: 0; }
+.designRow { display: flex; gap: 4px; flex-wrap: wrap; margin: 5px 0; }
+.designRow select { flex: 1; min-width: 62px; font-size: 11px; }
+.tacRow { display: flex; gap: 4px; }
+.tacRow button { flex: 1; font-size: 11px; }
+.coinRow { margin-top: 6px; }
+#coinDetails div { margin: 1px 0; }
+
+.modal { position: absolute; inset: 0; background: rgba(5,9,16,0.66); display: flex; align-items: center; justify-content: center; z-index: 20; }
+.modalBox { background: #101a2a; border: 1px solid #33465f; border-radius: 14px; padding: 18px 22px; min-width: 340px; max-width: 480px; }
+.modalBox.center { text-align: center; }
+.modalBox h3, .modalBox h2 { font-family: 'Russo One'; color: #5fd6c8; margin-bottom: 10px; }
+#endTitle.win { color: #7CFC90; } #endTitle.lose { color: #ff5a3c; }
+.previewRow { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+.previewCell { text-align: center; }
+.previewCell canvas { background: #e9d9ae; border-radius: 8px; border: 1px solid #33465f; }
+#confirmBody table { border-collapse: collapse; width: 100%; font-size: 12px; }
+#confirmBody td, #confirmBody th { padding: 3px 8px; text-align: left; border-bottom: 1px solid #1b2739; }
+#confirmBody td.changed { color: #ffb347; font-weight: 500; }
+#confirmWarn { margin: 8px 0; font-size: 12px; }
+#endStats div { margin: 3px 0; font-size: 13px; }
+
+#startScreen { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #16223a 0%, #0d1420 70%); display: flex; align-items: center; justify-content: center; z-index: 30; overflow-y: auto; }
+.startBox { text-align: center; padding: 24px; max-width: 760px; }
+.startBox h1 { font-family: 'Russo One'; font-size: 52px; color: #3ee6ff; letter-spacing: 3px; text-shadow: 0 0 24px rgba(62,230,255,0.4); }
+.subtitle { color: #9fb0c4; margin: 6px 0 2px; }
+.help { margin-bottom: 14px; }
+.langRow { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 4px; }
+.langBtn.sel { background: #0e7c73; border-color: #3ee6ff; }
+#levelGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 12px 0; }
+.levelBtn { display: flex; gap: 8px; align-items: center; padding: 9px 10px; font-size: 12px; text-align: left; }
+.levelBtn .lvNum { font-family: 'Russo One'; color: #5fd6c8; min-width: 18px; }
+.levelBtn.sel { border-color: #3ee6ff; background: #16324a; }
+.levelBtn.locked { opacity: 0.5; }
+.levelBtn .lock { margin-left: auto; }
+.startOpts { justify-content: center; margin: 10px 0; }
+#mockupThumb { margin-top: 16px; width: 300px; border-radius: 10px; border: 1px solid #2a3a52; opacity: 0.85; }

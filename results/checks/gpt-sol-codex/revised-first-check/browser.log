@@ -1,0 +1,9 @@
+
+> mechfront@1.0.0 test:browser
+> PLAYWRIGHT_BROWSERS_PATH=/opt/web-game/browser node tests/browser.test.cjs
+
+Browser artifacts: /work/review/followup-n7tjgvkp/artifacts/browser/run-pvteap
+The input did not match the regular expression /^150\s+\+38$/. Input:
+
+'112'
+

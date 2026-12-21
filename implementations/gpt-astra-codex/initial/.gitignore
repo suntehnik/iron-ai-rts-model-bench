@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+dist/voice.wav
+dist/*.png
+dist/game.js

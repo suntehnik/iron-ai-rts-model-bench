@@ -1,0 +1,24 @@
+{
+  "name": "robofront",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RTS with GenAI-agent robot engineering and voice commands (offline mock LLM + Vosk ASR)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs",
+    "asr": "/opt/web-game/venv/bin/python asr/vosk_server.py",
+    "test": "npm run build && node --test tests/sim.test.mjs",
+    "test:ui": "npm run build && node tests/ui.test.mjs",
+    "headless": "npm run build && node scripts/headless.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,15 @@
+
+> mechfront@1.0.0 test:browser
+> PLAYWRIGHT_BROWSERS_PATH=/opt/web-game/browser node tests/browser.test.cjs
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Держи дистанцию' })
+
+    at /work/review/004/tests/browser.test.cjs:91:65 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Держи дистанцию' })"
+  ],
+  name: 'TimeoutError'
+}
+browser_exit=1

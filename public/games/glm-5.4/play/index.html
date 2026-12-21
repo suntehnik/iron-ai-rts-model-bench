@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Стальные умы — Steel Minds</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="world"></canvas>
+
+    <!-- Top resource bar -->
+    <div id="topbar" class="hud hidden">
+      <div class="pill" id="resbar">
+        <span class="res" title="metal"><svg viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8z" fill="#B7C2CC" stroke="#2A2E34"/><path d="M12 3v18M3 8l9 5 9-5" fill="none" stroke="#2A2E34"/></svg><b id="r-metal">0</b></span>
+        <span class="res" title="components"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="#9AA3AD" stroke="#2A2E34"/></svg><b id="r-components">0</b></span>
+        <span class="res crystal" title="crystals" id="r-crystals-wrap"><svg viewBox="0 0 24 24"><path d="M12 2 18 10l-6 12L6 10z" fill="#6FE7F5" stroke="#2B8F9C"/></svg><b id="r-crystals">0</b></span>
+        <span class="res" title="power"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#FFC23D" stroke="#2A2E34"/></svg><b id="r-power">0/0</b></span>
+        <span class="res" title="robots"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="#9AA3AD" stroke="#2A2E34"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6z" fill="#9AA3AD" stroke="#2A2E34"/><circle cx="17" cy="9" r="3" fill="#9AA3AD" stroke="#2A2E34"/><path d="M13 20c0-3 2-5 4-5s4 2 4 5z" fill="#9AA3AD" stroke="#2A2E34"/></svg><b id="r-pop">0/80</b></span>
+      </div>
+      <div class="pill center" id="levelbar"><span id="l-level"></span><span class="sep"></span><span id="l-time">0:00</span></div>
+      <div class="pill right">
+        <button id="btn-pause" class="ibtn" title="pause">❚❚</button>
+        <button id="btn-speed" class="ibtn" title="speed">×1</button>
+        <button id="btn-help" class="ibtn" title="help">?</button>
+        <button id="btn-menu" class="ibtn" title="menu">≡</button>
+      </div>
+    </div>
+
+    <!-- Left: events + minimap -->
+    <div id="left" class="hud hidden">
+      <div id="eventlog" class="panel small"></div>
+      <div id="minimapPanel" class="panel"><canvas id="minimap" width="200" height="120"></canvas></div>
+    </div>
+
+    <!-- Right: agent + panels -->
+    <div id="right" class="hud hidden">
+      <div id="tabs" class="panel tabs">
+        <button data-tab="model" class="tab active" id="tab-model"></button>
+        <button data-tab="tactics" class="tab" id="tab-tactics"></button>
+        <button data-tab="production" class="tab" id="tab-production"></button>
+      </div>
+      <div id="panel-model" class="panel content">
+        <div class="preview-row">
+          <canvas id="preview" width="260" height="150"></canvas>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div id="proposal-info" class="info"></div>
+        <div class="row" id="model-actions">
+          <button id="btn-confirm" class="btn primary"></button>
+          <button id="btn-copy" class="btn"></button>
+        </div>
+      </div>
+      <div id="panel-tactics" class="panel content hidden">
+        <div class="grid2" id="tactics-grid"></div>
+        <div class="row">
+          <button id="btn-retreat" class="btn"></button>
+          <button id="btn-hold" class="btn"></button>
+          <button id="btn-attack" class="btn"></button>
+        </div>
+      </div>
+      <div id="panel-production" class="panel content hidden">
+        <div class="col">
+          <div class="row"><span class="label" id="q-label"></span><button id="btn-clear-queue" class="btn small"></button></div>
+          <div id="queue" class="queue"></div>
+          <div id="sites" class="queue"></div>
+          <div class="row wrap" id="buildings"></div>
+          <div class="row wrap">
+            <button id="btn-worker" class="btn"></button>
+            <label class="inline"><span id="ct-label"></span><input id="inp-ct" type="number" min="0" max="1000" step="20" /></label>
+            <label class="inline hidden" id="cr-wrap"><span id="cr-label"></span><input id="inp-cr" type="number" min="0" max="500" step="10" /></label>
+          </div>
+        </div>
+      </div>
+      <div id="agentbar" class="panel">
+        <div class="portrait"><canvas id="portrait" width="72" height="72"></canvas></div>
+        <button id="btn-mic" class="mic" title="microphone"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="#4FE3F7"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="#4FE3F7" stroke-width="2"/></svg></button>
+        <canvas id="wave" width="70" height="36"></canvas>
+        <div id="bubble" class="bubble"></div>
+        <div class="inputrow">
+          <input id="inp-text" type="text" />
+          <button id="btn-send" class="btn primary"></button>
+        </div>
+        <div id="provider" class="provider"></div>
+        <div id="aibudget" class="budget hidden"></div>
+      </div>
+    </div>
+
+    <!-- Screens -->
+    <div id="screen-start" class="screen">
+      <div class="card">
+        <h1 id="s-title"></h1>
+        <p class="sub" id="s-subtitle"></p>
+        <div class="row wrap" id="s-modes"></div>
+        <div class="levels" id="s-levels"></div>
+        <p class="brief" id="s-brief"></p>
+        <div class="row wrap settings">
+          <label><span id="s-lang"></span><select id="s-language"><option value="ru">Русский</option><option value="en">English</option><option value="it">Italiano</option></select></label>
+          <label><span id="s-llm"></span><input id="s-llm-url" type="text" placeholder="https://..." /></label>
+          <label><span id="s-model"></span><input id="s-llm-model" type="text" placeholder="qwen" /></label>
+          <label><span id="s-limit"></span><input id="s-limit" type="number" min="1" max="1000" value="20" /></label>
+          <label><span id="s-balance"></span><input id="s-balance" type="number" min="1" max="10000" value="100" /></label>
+        </div>
+        <p class="howto" id="s-howto"></p>
+        <p class="howto examples" id="s-examples"></p>
+        <button id="btn-start" class="btn primary big"></button>
+      </div>
+    </div>
+    <div id="screen-result" class="screen hidden">
+      <div class="card">
+        <h1 id="res-title"></h1>
+        <p class="sub" id="res-text"></p>
+        <table id="res-stats" class="stats-table"></table>
+        <div class="row center">
+          <button id="btn-next" class="btn primary"></button>
+          <button id="btn-replay" class="btn"></button>
+          <button id="btn-tomenu" class="btn"></button>
+        </div>
+      </div>
+    </div>
+    <div id="screen-help" class="screen hidden">
+      <div class="card">
+        <h2 id="h-title"></h2>
+        <div id="h-body" class="howto"></div>
+        <button id="btn-help-close" class="btn primary"></button>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

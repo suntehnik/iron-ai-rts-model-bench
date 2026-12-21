@@ -1,0 +1,8 @@
+{"slug":"gpt-astra-codex","requests":[],"errors":[],"passed":true}
+{"slug":"gpt-sol-codex","requests":[],"errors":[],"passed":true}
+{"slug":"deepseek-flash-1214","requests":[],"errors":[],"passed":true}
+{"slug":"glm-5.4","requests":[],"errors":[],"passed":true}
+{"slug":"qwen4-max","requests":[],"errors":[],"passed":true}
+{"slug":"gemini-carbon","requests":[],"errors":[],"passed":true}
+{"slug":"gemini-neon","requests":[],"errors":[],"passed":true}
+{"mobileRegistry":true,"reportAnchor":true}

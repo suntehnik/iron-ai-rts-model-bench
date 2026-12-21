@@ -1,0 +1,19 @@
+
+> iron-frontier-rts@0.1.0 test:browser
+> node tests/smoke.mjs
+
+  ok  start screen, fonts and attract scene load without errors
+  ok  UI language switch RU ↔ EN
+  ok  campaign level select respects locks and starts level 1
+  ok  voice phrase (fixed ASR) becomes a structured tactic
+  ok  demo voice + fixed engineer response gives a valid draft within +25% cost
+  ok  confirmation queues the batch, deducts resources and updates the blueprint
+  ok  factory produces the new robot while the match keeps running
+  ok  pause menu, three-language UI, AI token/coin accounting and structured action log
+  ok  victory screen unlocks level 2 and "Next level" starts it
+  ok  text order creates a scaffold; gatherers finish the turret on the front pad
+  ok  fog-of-war and simulation-speed controls respond
+  ok  campaign progress persists in localStorage after reload
+  ok  defeat modal offers retry/menu and returns to the title screen
+
+Browser smoke test passed.

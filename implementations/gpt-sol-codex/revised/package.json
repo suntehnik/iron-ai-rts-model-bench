@@ -1,0 +1,13 @@
+{
+  "name": "mechfront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "/opt/web-game/venv/bin/python server.py",
+    "test": "node tests/engine.test.mjs",
+    "test:browser": "PLAYWRIGHT_BROWSERS_PATH=/opt/web-game/browser node tests/browser.test.cjs",
+    "test:voice": "bash -o pipefail -c '\"${MECH_PYTHON:-/opt/web-game/venv/bin/python}\" tests/transcribe-fixture.py | node tests/voice.test.mjs'",
+    "test:balance": "node tests/balance.mjs"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "steel-minds-rtx",
+  "version": "0.2.0",
+  "description": "Isometric RTS where AI agents design and command combat robots from voice/text instructions",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test \"test/**/*.test.js\"",
+    "balance": "node tools/balance.mjs",
+    "check": "node tools/check-syntax.mjs",
+    "smoke": "node tools/render-smoke.mjs && node tools/dom-stub-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

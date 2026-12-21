@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16252e">
+  <title>Железный рубеж — RTS с ИИ-конструктором</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2a33'/%3E%3Cpath d='M14 38h24l8-12h8v12h-6l-6 12H20z' fill='%2336cfdf'/%3E%3Ccircle cx='24' cy='44' r='7' fill='%23f2e5c6' stroke='%231a2a33' stroke-width='4'/%3E%3Ccircle cx='44' cy='44' r='7' fill='%23f2e5c6' stroke='%231a2a33' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-metal" viewBox="0 0 24 24"><path d="M12 2.2 21 7v10l-9 4.8L3 17V7z" fill="#8fa6b1" stroke="#233741" stroke-width="1.6"/><path d="M12 2.2 21 7l-9 4.6L3 7z" fill="#d9e5e9"/><path d="M12 11.6v10.2L3 17V7z" fill="#aebfca"/><path d="M12 11.6 21 7v10l-9 4.6z" fill="#6f8793"/><path d="M7.2 9.3 12 6.9l4.8 2.4" fill="none" stroke="#eff6f8" stroke-width="1.2" opacity=".7"/></symbol>
+  <symbol id="i-comp" viewBox="0 0 24 24"><path d="m12 2.4 2.3 2.2 3.1-.4 1 3 2.8 1.4-.8 3 1.4 2.8-2.3 2.1.1 3.2-3 .9-1.6 2.8-3.1-.9-2.9 1.4-2.1-2.3-3.2-.1-.9-3-2.8-1.7.9-3L2 11.9l2.3-2.1-.1-3.2 3-.9L8.8 3z" fill="#9ab4c0" stroke="#233741" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" fill="#1c3039" stroke="#e5eef1" stroke-width="1.3"/><circle cx="12" cy="12" r="1.7" fill="#49d5e4"/></symbol>
+  <symbol id="i-crystal" viewBox="0 0 24 24"><path d="m12 1.8 6.4 6.8-2.6 11.6L12 22.2 8.2 20.2 5.6 8.6z" fill="#9b7cf6" stroke="#241c4d" stroke-width="1.5"/><path d="m12 1.8 2.3 7.1L12 22.2 8.2 20.2 5.6 8.6z" fill="#d7c8ff"/><path d="m12 1.8 6.4 6.8-4.1 1.1z" fill="#f0eaff"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 1.8 4.6 13.4h5.5l-1.2 8.8 9.7-12.6h-5.8z" fill="#ffd34d" stroke="#3d2c08" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-units" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="11" rx="3.2" fill="#cfe0e6" stroke="#233741" stroke-width="1.6"/><path d="M12 2.2v3.8" stroke="#49d5e4" stroke-width="2" stroke-linecap="round"/><circle cx="9.4" cy="11.4" r="1.5" fill="#1b2c35"/><circle cx="14.6" cy="11.4" r="1.5" fill="#1b2c35"/><path d="M9.5 15h5" stroke="#1b2c35" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.6v16H7zm6.4 0H17v16h-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4z" fill="currentColor"/><path d="M16 8.5c1.7 1.8 1.7 5.2 0 7M18.7 6c3 3.2 3 8.8 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4z" fill="currentColor"/><path d="m16.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.4" y="2.8" width="7.2" height="12" rx="3.6" fill="currentColor"/><path d="M5.2 11.4a6.8 6.8 0 0 0 13.6 0M12 18.2v3M8.8 21.2h6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.8l-5.2 16.6-3.8-6.6z" fill="currentColor"/><path d="m11.6 13.8 9-10" fill="none" stroke="#16242c" stroke-width="1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5V12l4 2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 22 20H2z" fill="currentColor"/><path d="M12 9v5.5M12 17.2v.3" stroke="#221606" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-boltgen" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 8.5-4 5h3l-1 4 4-5.5h-3z" fill="currentColor"/><path d="M8 4h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V10l5 3V9l5 4V6h4l1 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 4h3v5M7 16h2m4 0h2m4 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-turret" viewBox="0 0 24 24"><path d="M4 20h16M6 20l3-6h6l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 14V9h5v5M15 10.5h6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-repair" viewBox="0 0 24 24"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M5 21h14M12 21v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14a7.5 7.5 0 0 1 7.5-7.5M12 14 18.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="2.4" fill="currentColor"/><path d="M5.5 11.5a7 7 0 0 1 4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 20h16M12 20V4m0 0 7 2.7L12 9.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.6 16h8.8" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-artillery" viewBox="0 0 24 24"><path d="M4 21h16M8 21l2-6h5l2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m11 15 8-11 2 1.6-7 10.4z" fill="currentColor"/><circle cx="11.5" cy="13.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 2.5c-5 0-8 3.6-8 8 0 2.8 1.2 4.4 2.5 5.8V20h3v-2h1.5v2h2v-2H15v2h3v-3.7C19.3 15 20 13.4 20 10.5c0-4.4-3-8-8-8z" fill="currentColor"/><circle cx="8.8" cy="11" r="1.7" fill="#17252e"/><circle cx="15.2" cy="11" r="1.7" fill="#17252e"/><path d="M12 13.2 10.8 16h2.4z" fill="#17252e"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4z" fill="currentColor"/><path d="M16 8.5c1.7 1.8 1.7 5.2 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="app">
+  <canvas id="world" aria-label="Игровое поле"></canvas>
+  <div id="fxVignette" class="fx-vignette"></div>
+
+  <header id="hud" class="hud">
+    <div id="resBar" class="panel res-bar" aria-label="Ресурсы">
+      <div class="res-item" id="resMetalItem" title="Металл">
+        <svg class="res-ico"><use href="#i-metal"/></svg>
+        <div class="res-text"><span class="res-val" id="hudMetal">480</span><span class="res-sub" data-i18n="res.metal">Металл</span></div>
+      </div>
+      <div class="res-sep"></div>
+      <div class="res-item" id="resCompItem" title="Компоненты">
+        <svg class="res-ico"><use href="#i-comp"/></svg>
+        <div class="res-text"><span class="res-val" id="hudComp">95</span><span class="res-sub" data-i18n="res.comp">Компоненты</span></div>
+      </div>
+      <div class="res-sep"></div>
+      <div class="res-item res-crystal" id="resCrystalItem" hidden title="Кристаллы">
+        <svg class="res-ico"><use href="#i-crystal"/></svg>
+        <div class="res-text"><span class="res-val" id="hudCrystal">0</span><span class="res-sub" data-i18n="res.crystal">Кристаллы</span></div>
+      </div>
+      <div class="res-sep crystal-sep" id="crystalSep" hidden></div>
+      <div class="res-item res-power" id="resPowerItem" title="Энергосеть базы">
+        <svg class="res-ico"><use href="#i-bolt"/></svg>
+        <div class="res-text"><span class="res-val"><span id="hudPower">10</span><span class="res-cap">/<span id="hudPowerCap">150</span></span></span><span class="res-sub"><span data-i18n="res.power">Энергия</span> · <span data-i18n="res.kw">кВт</span></span></div>
+      </div>
+      <div class="res-sep"></div>
+      <div class="res-item" id="resUnitsItem" title="Лимит роботов">
+        <svg class="res-ico"><use href="#i-units"/></svg>
+        <div class="res-text"><span class="res-val"><span id="hudUnits">5</span><span class="res-cap">/<span id="hudUnitsCap">80</span></span></span><span class="res-sub" data-i18n="res.units">Лимит</span></div>
+      </div>
+    </div>
+
+    <div id="levelBar" class="panel level-bar">
+      <div class="level-main"><span class="level-kicker" id="levelKicker">УРОВЕНЬ 1</span><span class="level-name" id="levelName">УЧЕБНЫЙ ПОЛИГОН</span></div>
+      <div class="level-side"><svg class="ico-14"><use href="#i-clock"/></svg><span id="hudTime">00:00</span><span class="stance-pill" id="stancePill">НАСТУПЛЕНИЕ</span></div>
+    </div>
+
+    <div class="hud-right">
+      <button id="speedBtn" class="hud-btn hud-btn-wide" title="Скорость симуляции"><span id="speedLabel">1×</span></button>
+      <button id="soundBtn" class="hud-btn" title="Звук"><svg><use href="#i-sound"/></svg></button>
+      <button id="pauseBtn" class="hud-btn" title="Пауза"><svg><use href="#i-pause"/></svg></button>
+      <button id="menuBtn" class="hud-btn" title="Меню"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <aside id="basePanel" class="panel base-panel">
+    <button class="panel-head" id="baseToggle" aria-expanded="true">
+      <span class="panel-title" data-i18n="base.title">БАЗА · ПРОИЗВОДСТВО</span>
+      <span class="chev" id="baseChevron">▾</span>
+    </button>
+    <div class="base-body" id="baseBody">
+      <section class="base-sec">
+        <div class="sec-label"><span data-i18n="base.factory">ЗАВОД</span><span class="sec-value" id="factoryCount">1</span></div>
+        <div class="queue-list" id="queueList"></div>
+      </section>
+      <section class="base-sec">
+        <div class="sec-label"><span data-i18n="base.power">ЭНЕРГОСЕТЬ</span><span class="sec-value" id="powerText">10 / 150 кВт</span></div>
+        <div class="meter"><div class="meter-fill" id="powerFill"></div></div>
+        <div class="warn-line" id="powerWarn" hidden><svg><use href="#i-warn"/></svg><span data-i18n="base.overload">Перегрузка: всё работает медленнее</span></div>
+      </section>
+      <section class="base-sec">
+        <div class="sec-label"><span data-i18n="base.gatherers">ДОБЫТЧИКИ</span><span class="sec-value" id="gathererCount">3</span></div>
+        <div class="gather-row">
+          <span class="hint" id="gathererInfo">—</span>
+          <button id="hireBtn" class="btn-mini" title="Нанять добытчика за 55 металла">+ 55</button>
+        </div>
+      </section>
+      <section class="base-sec" id="reserveSec" hidden>
+        <div class="sec-label"><span data-i18n="base.crystalReserve">РЕЗЕРВ КРИСТАЛЛОВ</span><span class="sec-value" id="reserveVal">35</span></div>
+        <div class="reserve-row">
+          <button class="btn-step" id="reserveMinus" aria-label="−5">−</button>
+          <div class="meter"><div class="meter-fill violet" id="reserveFill"></div></div>
+          <button class="btn-step" id="reservePlus" aria-label="+5">+</button>
+        </div>
+      </section>
+      <section class="base-sec">
+        <div class="sec-label"><span data-i18n="base.build">СТРОИТЕЛЬСТВО</span><span class="sec-value" id="buildActive">0 / 2</span></div>
+        <div class="build-grid" id="buildGrid"></div>
+        <div class="construction-list" id="constructionList"></div>
+      </section>
+    </div>
+  </aside>
+
+  <aside class="panel minimap-panel" aria-label="Мини-карта">
+    <div class="mini-head"><span class="panel-title" data-i18n="map.title">КАРТА · СЕКТОР 7</span><button id="fogBtn" class="chip-toggle" title="Туман войны">ТУМАН ВКЛ</button></div>
+    <div class="mini-wrap"><canvas id="minimap" width="460" height="252"></canvas></div>
+    <div class="mini-legend">
+      <span><i class="dot you"></i><span data-i18n="map.you">вы</span></span>
+      <span><i class="dot enemy"></i><span data-i18n="map.enemy">противник</span></span>
+      <span><i class="dot crystal"></i><span data-i18n="map.crystal">кристаллы</span></span>
+      <span><i class="dot forest"></i><span data-i18n="map.forest">лес</span></span>
+    </div>
+  </aside>
+
+  <section id="agentPanel" class="panel agent-panel" aria-label="ИИ-агент">
+    <div class="agent-top">
+      <div class="preview-card">
+        <div class="preview-head">
+          <span class="preview-label" data-i18n="agent.designLabel">ПРОЕКТ ПАРТИИ</span>
+          <span class="badge-pending" id="pendingBadge" hidden data-i18n="agent.pending">Черновик ждёт подтверждения</span>
+        </div>
+        <div class="preview-canvas-wrap"><canvas id="previewCanvas" width="460" height="220"></canvas></div>
+        <div class="unit-name" id="unitName">Автопушка · Лёгкое шасси</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-head">
+          <span class="stats-mode" id="statsMode">ТЕКУЩИЙ ЧЕРТЁЖ</span>
+          <span class="delta-pill" id="deltaPill" hidden></span>
+        </div>
+        <div class="stat-row" data-stat="armor">
+          <div class="stat-top"><span class="stat-label" data-i18n="agent.armor">БРОНЯ</span><span class="stat-num"><b id="statArmor">90</b><em id="statArmorNew"></em></span></div>
+          <div class="stat-bar"><div class="stat-fill" id="barArmor"></div><div class="stat-fill delta" id="barArmorDelta"></div></div>
+        </div>
+        <div class="stat-row" data-stat="power">
+          <div class="stat-top"><span class="stat-label" data-i18n="agent.powerStat">МОЩЬ</span><span class="stat-num"><b id="statPower">16</b><em id="statPowerNew"></em></span></div>
+          <div class="stat-bar"><div class="stat-fill" id="barPower"></div><div class="stat-fill delta" id="barPowerDelta"></div></div>
+        </div>
+        <div class="stat-row" data-stat="speed">
+          <div class="stat-top"><span class="stat-label" data-i18n="agent.speed">СКОРОСТЬ</span><span class="stat-num"><b id="statSpeed">7.3</b><em id="statSpeedNew"></em></span></div>
+          <div class="stat-bar"><div class="stat-fill" id="barSpeed"></div><div class="stat-fill delta" id="barSpeedDelta"></div></div>
+        </div>
+        <div class="micro-stats">
+          <span id="microRange">—</span><span id="microHeat">—</span><span id="microMass">—</span>
+        </div>
+      </div>
+      <div class="order-card">
+        <div class="batch-row">
+          <span class="order-label" data-i18n="agent.batch">ПАРТИЯ</span>
+          <div class="batch-chips" id="batchChips" role="group" aria-label="Размер партии">
+            <button type="button" data-count="1" class="active">1</button>
+            <button type="button" data-count="2">2</button>
+            <button type="button" data-count="3">3</button>
+            <button type="button" data-count="5">5</button>
+          </div>
+        </div>
+        <div class="cost-line"><span data-i18n="agent.cost">Цена</span><strong id="costValue">—</strong></div>
+        <div class="cost-line"><span data-i18n="agent.time">Время</span><strong id="timeValue">—</strong></div>
+        <div class="order-note" id="orderNote"></div>
+        <div class="order-actions" id="orderActions">
+          <button type="button" id="confirmBtn" class="btn-confirm" hidden><svg><use href="#i-check"/></svg><span data-i18n="agent.confirm">Подтвердить выпуск</span></button>
+          <button type="button" id="refineBtn" class="btn-refine" hidden><span data-i18n="agent.refine">Уточнить</span></button>
+          <button type="button" id="cancelPendingBtn" class="btn-cancel-sm" hidden><svg><use href="#i-x"/></svg><span data-i18n="agent.cancel">Отмена</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="agent-bottom">
+      <div class="avatar-wrap"><canvas id="avatarCanvas" width="240" height="240"></canvas></div>
+      <div class="mic-wrap">
+        <div class="mic-rings" id="micRings"></div>
+        <button type="button" id="micBtn" class="mic-btn" title="Голосовая команда"><svg><use href="#i-mic"/></svg></button>
+        <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mic-label" id="micLabel" data-i18n="agent.mic">Говорить</div>
+      </div>
+      <div class="dialog-wrap">
+        <div class="dialog-top">
+          <span class="agent-role" id="agentRole" data-i18n="agent.engineer">АГЕНТ-ИНЖЕНЕР</span>
+          <span class="agent-local" data-i18n="agent.local">ЛОКАЛЬНЫЙ АГЕНТ · ФИКСИРОВАННЫЕ ОТВЕТЫ</span>
+        </div>
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+        <form class="command-form" id="commandForm" autocomplete="off">
+          <input id="commandInput" type="text" maxlength="360" spellcheck="false" data-i18n-placeholder="agent.placeholder" aria-label="Текстовый приказ агенту">
+          <button type="submit" id="sendBtn" class="send-btn" title="Отправить приказ"><svg><use href="#i-send"/></svg></button>
+        </form>
+        <div class="quick-chips" id="quickChips">
+          <button type="button" data-quick="armor" data-i18n="agent.quickArmor">Усиль броню и поставь дальнобойную пушку</button>
+          <button type="button" data-quick="ranged" data-i18n="agent.quickRanged">Дальнобойная атака, держим дистанцию</button>
+          <button type="button" data-quick="bay" data-i18n="agent.quickBay">Держим оборону у базы</button>
+          <button type="button" data-quick="build" data-i18n="agent.quickBuild">Построй турель у базы</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <div id="voicePopover" class="voice-pop panel" hidden>
+    <div class="voice-head"><span class="panel-title" data-i18n="agent.voicePick">ГОЛОСОВОЙ ВВОД · ДЕМО</span><button type="button" id="voiceClose" class="mini-x"><svg><use href="#i-x"/></svg></button></div>
+    <p class="voice-note" id="voiceNote" data-i18n="agent.voiceUnsupported"></p>
+    <div id="voicePhrases" class="voice-phrases"></div>
+    <div class="voice-actions">
+      <button type="button" id="voiceLiveBtn" class="btn-primary btn-sm" hidden><svg><use href="#i-mic"/></svg><span data-i18n="agent.voiceLive">Слушать микрофон</span></button>
+      <button type="button" id="voiceDemoBtn" class="btn-secondary btn-sm"><span data-i18n="agent.voiceDemo">Воспроизвести демо-запись</span></button>
+    </div>
+    <audio id="voiceDemoAudio" src="assets/command-ru.wav" preload="auto"></audio>
+  </div>
+
+  <div id="screenStart" class="screen start-screen">
+    <div class="start-shade"></div>
+    <div class="lang-switch" id="startLang"></div>
+    <div class="start-content">
+      <div class="start-badge"><span class="pulse-dot"></span><span data-i18n="start.badge">RTS · ИИ-КОНСТРУКТОР · ГОЛОСОВОЕ УПРАВЛЕНИЕ</span></div>
+      <h1 class="game-logo"><span class="logo-a" data-i18n="start.title1">ЖЕЛЕЗНЫЙ</span><span class="logo-b" data-i18n="start.title2">РУБЕЖ</span></h1>
+      <p class="start-tagline" data-i18n="start.tagline">Придумайте машину. Скажите агенту. Проверьте её в бою.</p>
+      <p class="start-desc" data-i18n="start.desc"></p>
+      <div class="start-actions">
+        <button type="button" id="btnPlay" class="btn-primary btn-xl"><svg><use href="#i-play"/></svg><span id="btnPlayLabel" data-i18n="start.play">НАЧАТЬ ПОХОД</span></button>
+        <button type="button" id="btnLevels" class="btn-secondary"><span data-i18n="start.levels">ВЫБОР УРОВНЯ</span></button>
+        <button type="button" id="btnHow" class="btn-ghost"><span data-i18n="start.how">КАК ИГРАТЬ</span></button>
+      </div>
+      <div class="start-chips">
+        <span class="mini-chip"><b>100×60</b> <span data-i18n="start.chipMap">клетчатая карта</span></span>
+        <span class="mini-chip"><b>3</b> <span data-i18n="start.chipLocales">языка интерфейса</span></span>
+        <span class="mini-chip"><b>0</b> <span data-i18n="start.chipNetwork">сетевых вызовов</span></span>
+      </div>
+      <div class="start-foot" data-i18n="start.footnote">Локальный агент · без сетевых вызовов · 8 уровней и бесконечный режим</div>
+    </div>
+    <div class="start-hero panel">
+      <div class="hero-top"><span class="hero-tag"><span class="pulse-dot"></span><span data-i18n="start.heroTag">ВАШ ИНЖЕНЕР</span></span><span class="hero-online" data-i18n="start.heroOnline">НА СВЯЗИ</span></div>
+      <canvas id="heroCanvas" width="560" height="260"></canvas>
+      <p class="hero-line" data-i18n="start.heroLine"></p>
+      <div class="hero-caption"><span class="key-chip">«</span> <span data-i18n="start.heroExample">Усиль лобовую броню и поставь дальнобойную пушку…</span> <span class="key-chip">»</span></div>
+    </div>
+    <div class="start-version">v0.1 · offline build</div>
+  </div>
+
+  <div id="screenLevels" class="screen modal-screen" hidden>
+    <div class="modal panel levels-modal">
+      <div class="modal-head">
+        <div><h2 data-i18n="start.levelsTitle">ВЫБЕРИТЕ УЧАСТОК</h2><p data-i18n="start.levelsSub">Победа открывает следующий уровень. Прогресс хранится в браузере.</p></div>
+        <button type="button" class="mini-x" id="levelsClose"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+      <div class="modal-foot">
+        <span class="hint" id="levelsProgress"></span>
+        <button type="button" id="levelsBack" class="btn-secondary btn-sm"><span data-i18n="start.back">НАЗАД</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenHow" class="screen modal-screen" hidden>
+    <div class="modal panel how-modal">
+      <div class="modal-head">
+        <div><h2 data-i18n="how.title">КАК ИГРАТЬ</h2><p data-i18n="how.sub"></p></div>
+        <button type="button" class="mini-x" id="howClose"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="how-grid">
+        <article class="how-card"><div class="how-ico teal"><svg><use href="#i-metal"/></svg></div><h3 data-i18n="how.col1.title"></h3><p data-i18n="how.col1.body"></p></article>
+        <article class="how-card"><div class="how-ico orange"><svg><use href="#i-turret"/></svg></div><h3 data-i18n="how.col2.title"></h3><p data-i18n="how.col2.body"></p></article>
+        <article class="how-card"><div class="how-ico violet"><svg><use href="#i-radar"/></svg></div><h3 data-i18n="how.col3.title"></h3><p data-i18n="how.col3.body"></p></article>
+      </div>
+      <div class="how-example">
+        <div class="how-ex-label" data-i18n="how.exampleLabel">ПРИМЕР ПРИКАЗА</div>
+        <div class="how-ex-quote" data-i18n="how.exampleText"></div>
+        <div class="how-ex-note" data-i18n="how.exampleNote"></div>
+      </div>
+      <div class="how-controls">
+        <span><kbd>Space</kbd> <span data-i18n="how.kbdPause">пауза</span></span>
+        <span><kbd>F</kbd> <span data-i18n="how.kbdFog">туман войны</span></span>
+        <span><kbd>Enter</kbd> <span data-i18n="how.kbdSend">отправить приказ</span></span>
+        <span><kbd>1</kbd>–<kbd>5</kbd> <span data-i18n="how.kbdBatch">размер партии</span></span>
+        <button type="button" id="howOk" class="btn-primary btn-sm" data-i18n="how.close">ПОНЯТНО</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenPause" class="screen modal-screen" hidden>
+    <div class="modal panel pause-modal">
+      <div class="modal-head">
+        <div><h2 data-i18n="pause.title">ПАУЗА</h2><p id="pauseSub">—</p></div>
+        <button type="button" class="mini-x" id="pauseClose"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pause-grid">
+        <section class="pause-col">
+          <h3 class="col-title" data-i18n="pause.settings">НАСТРОЙКИ</h3>
+          <div class="setting-row"><span data-i18n="pause.language">Язык</span><div class="lang-switch inline" id="pauseLang"></div></div>
+          <label class="setting-row toggle-row"><span data-i18n="pause.sound">Звук боя</span><input type="checkbox" id="optSound"><i class="switch"></i></label>
+          <label class="setting-row toggle-row"><span data-i18n="pause.tts">Озвучивать ответы</span><input type="checkbox" id="optTts"><i class="switch"></i></label>
+          <label class="setting-row toggle-row"><span data-i18n="pause.fog">Туман войны</span><input type="checkbox" id="optFog"><i class="switch"></i></label>
+          <div class="pause-buttons">
+            <button type="button" id="pauseResume" class="btn-primary"><svg><use href="#i-play"/></svg><span data-i18n="pause.resume">ПРОДОЛЖИТЬ</span></button>
+            <button type="button" id="pauseRestart" class="btn-secondary btn-sm" data-i18n="pause.restart">ЗАНОВО</button>
+            <button type="button" id="pauseMenu" class="btn-ghost btn-sm" data-i18n="pause.menu">В МЕНЮ</button>
+          </div>
+        </section>
+        <section class="pause-col">
+          <h3 class="col-title" data-i18n="pause.aiTitle">ИИ-СЕРВИСЫ · ТЕСТОВЫЙ БАЛАНС</h3>
+          <div class="ai-stats" id="aiStats"></div>
+          <div class="ai-break" id="aiBreak"></div>
+          <div class="hint ai-note" data-i18n="pause.aiNote"></div>
+        </section>
+        <section class="pause-col">
+          <h3 class="col-title" data-i18n="pause.actionLog">ПОСЛЕДНИЕ ДЕЙСТВИЯ АГЕНТА</h3>
+          <div class="action-log" id="actionLog"></div>
+        </section>
+      </div>
+      <div class="modal-foot"><button type="button" id="pauseReset" class="btn-ghost btn-sm danger-text" data-i18n="pause.reset">Сбросить прогресс</button></div>
+    </div>
+  </div>
+
+  <div id="screenEnd" class="screen modal-screen end-screen" hidden>
+    <div class="modal panel end-modal" id="endModal">
+      <div class="end-glow"></div>
+      <div class="end-kicker" id="endKicker">УРОВЕНЬ 1</div>
+      <h2 class="end-title" id="endTitle">ПОБЕДА</h2>
+      <p class="end-text" id="endText"></p>
+      <div class="end-medal" id="endMedal"><svg><use href="#i-skull"/></svg></div>
+      <div class="end-stats" id="endStats"></div>
+      <div class="end-actions">
+        <button type="button" id="endNext" class="btn-primary btn-xl"><svg><use href="#i-play"/></svg><span data-i18n="end.next">СЛЕДУЮЩИЙ УРОВЕНЬ</span></button>
+        <button type="button" id="endRetry" class="btn-secondary"><span data-i18n="end.retry">ПЕРЕИГРАТЬ</span></button>
+        <button type="button" id="endMenu" class="btn-ghost"><span data-i18n="end.menu">В МЕНЮ</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

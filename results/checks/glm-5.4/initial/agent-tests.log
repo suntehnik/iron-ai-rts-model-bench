@@ -1,0 +1,54 @@
+
+> steel-minds-rtx@0.2.0 test
+> node --test "test/**/*.test.js"
+
+✔ structured actions are validated: unknown building and bad tactics are rejected (77.521635ms)
+✔ design proposal needs confirmation before a batch is ordered (148.064263ms)
+✔ engine proposes a compromise instead of accepting an impossible request (34.253072ms)
+✔ fixed provider: scripted JSON response drives the engine; usage and coins are recorded (32.525228ms)
+✔ fixed provider: malformed JSON and provider errors are reported, never applied (48.405316ms)
+✔ budget: requests stop at the match limit and the last plan keeps running (9.023287ms)
+✔ ASR/TTS usage is billed per second and shown per service (0.374325ms)
+✔ local interpreter maps ru/en/it instructions to actions (22.394116ms)
+✔ agent context stays compact and only contains spotted information (21.023048ms)
+✔ stats are computed from parts only (3.740984ms)
+✔ heavy armor and a long gun make the machine slower (mass trade-off) (1.020581ms)
+✔ volume: a cannon does not fit on a light chassis (0.862772ms)
+✔ power: plasma on a small battery is rejected, large battery fixes it (0.9583ms)
+✔ stability: mortar needs heavy chassis or tracks (0.485981ms)
+✔ tier-2 parts are locked without crystals/lab and chassis can be restricted (0.544762ms)
+✔ applyChanges only touches known groups (3.50371ms)
+✔ compromise: engine upgrades battery and chassis instead of rejecting (49.779348ms)
+✔ compromise: cost limit is respected by lightening armor (2.159655ms)
+✔ no single design dominates: swarm is cheaper per dps, heavy is tougher per unit (1.745063ms)
+✔ every UI string exists in ru, en and it (5.407ms)
+✔ parameter substitution and fallbacks (0.572664ms)
+✔ grid is 100x60 and every level is fully connected for heavy chassis (417.909422ms)
+✔ early levels are mirror symmetric, level 7 is not (85.762649ms)
+✔ sites: ~8 per base plus 2-4 forward, none overlapping (6.632467ms)
+✔ endless levels grow income and garrison (0.506147ms)
+✔ A* avoids forest and honours clearance class (2.093713ms)
+✔ flow field leads around obstacles; swamp costs more (11.297668ms)
+✔ line of sight is blocked by forest only (0.38694ms)
+✔ harvesters bring about 5 metal per second each (928.49498ms)
+✔ components are produced from metal up to the target (384.396852ms)
+✔ a harvester builds: assigned, progress only while present, returns to mining (655.926212ms)
+✔ construction limits: two sites at a time, 75% refund on cancel, 1.6x with two workers (160.298945ms)
+✔ a worker under fire retreats to headquarters and the site pauses (98.979266ms)
+✔ headquarters issues a free harvester when none are left (222.965605ms)
+✔ batches: resources deducted per item, design changes affect the next batch only (754.258074ms)
+✔ design decides the fight: cannons beat machine guns in the open, blades beat cannons up close (1577.684941ms)
+✔ wrecks can be harvested for metal (209.294008ms)
+✔ fog: forest hides machines, rocks do not; garrison never leaves base (11.345509ms)
+✔ campaign modifiers apply: enemy income multiplier and garrison (20.747548ms)
+✔ match ends when a headquarters falls; headless run is deterministic (5515.240303ms)
+✔ swamp slows movement and heavy chassis more (43.775145ms)
+✔ rule AI decides on a fixed cadence for both sides (156.963402ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11551.287571

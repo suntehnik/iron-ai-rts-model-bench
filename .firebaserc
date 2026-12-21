@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "iron-ai-rts"
+  },
+  "targets": {
+    "iron-ai-rts": {
+      "hosting": {
+        "experiment-results": [
+          "iron-ai-rts-model-bench"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

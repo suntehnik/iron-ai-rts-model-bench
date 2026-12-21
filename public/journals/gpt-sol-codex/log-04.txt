@@ -1,0 +1,19 @@
+model_started_at_utc=2026-12-21T14:29:10Z
+Reading prompt from stdin...
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+2026-12-21T14:29:16.894088Z ERROR codex_core::tools::router: error=failed to spawn code-mode host /home/bench/.bench-bin/codex-code-mode-host: host executable was not found
+2026-12-21T14:29:18.808981Z ERROR codex_core::tools::router: error=failed to spawn code-mode host /home/bench/.bench-bin/codex-code-mode-host: host executable was not found
+CONNECT chatgpt.com
+2026-12-21T14:29:20.183156Z ERROR codex_core::tools::router: error=failed to spawn code-mode host /home/bench/.bench-bin/codex-code-mode-host: host executable was not found
+CONNECT chatgpt.com
+2026-12-21T14:29:22.640861Z ERROR codex_core::tools::router: error=failed to spawn code-mode host /home/bench/.bench-bin/codex-code-mode-host: host executable was not found
+CONNECT chatgpt.com
+2026-12-21T14:29:24.437834Z ERROR codex_core::tools::router: error=failed to spawn code-mode host /home/bench/.bench-bin/codex-code-mode-host: host executable was not found
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com

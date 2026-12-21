@@ -1,0 +1,29 @@
+
+> robofront@1.0.0 test
+> node --test --test-isolation=none tests/*.test.js
+
+✔ noisy Russian microphone orders stay engineering proposals until confirmed (21.675233ms)
+✔ flank, ranged attacks and a switch back to machine guns still work (1.554351ms)
+✔ fixed replies and strict validation (2.152114ms)
+✔ old units and queued machines keep their design (1.067093ms)
+✔ compromise, spending limit and physical restrictions (1.076595ms)
+✔ service limit blocks new orders without changing tactics (1.282107ms)
+✔ income, power, battle and deterministic outcome (591.918284ms)
+✔ generated maps have clear six-cell corridors and navigable routes (349.231986ms)
+✔ forest blocks sight and direct fire, rocks only block movement (3.00897ms)
+✔ difficulty and neutral spectator (70.886621ms)
+✔ worker construction, two jobs, damage, cancellation and free recovery (32.351667ms)
+✔ buildings, radar intelligence, tier restrictions and crystal deliveries (113.939728ms)
+✔ fixture context, voice-style orders and refinements in three locales (3.546542ms)
+✔ swamp travel, chassis clearance and a heavy detour (3.820908ms)
+✔ repeat, construction effects and tier-two parts (5.351259ms)
+✔ counterplay on level 7 with artillery under a rules-based commander (369.313297ms)
+✔ start, command, preview, confirm, pause, campaign and restart in a DOM stub (230.035844ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1827.238841

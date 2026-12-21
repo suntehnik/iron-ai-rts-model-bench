@@ -1,0 +1,6 @@
+
+> mechfront@1.0.0 test:voice
+> bash -o pipefail -c '"${MECH_PYTHON:-/opt/web-game/venv/bin/python}" tests/transcribe-fixture.py | node tests/voice.test.mjs'
+
+WAV → handler → Vosk → fixed agent → validation → application: усиль переднюю броню и поставь пушку
+WebM/Opus → handler → Vosk → fixed agent → validation → application: усиль переднюю броню и поставь пушку

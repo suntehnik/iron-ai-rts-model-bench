@@ -1,0 +1,24 @@
+
+> iron-frontier-rts@0.1.0 test:engine
+> node tests/engine.test.mjs
+
+Catalog & deterministic stats
+  ok  catalog stats and constraints are coherent
+Offline agent (RU / EN / IT)
+  ok  example command works in three languages and respects the +25% cap
+  ok  agent resolves conflicting wishes with a valid compromise
+  ok  counts, launch-only and unaffordable drafts
+  ok  tactical agent produces structured stance/focus actions
+  ok  build, hire, reserve and cancel commands
+Terrain, navigation and fog
+  ok  seeded maps connect HQs and all deposits with traversable corridors
+  ok  forest blocks line of sight while swamp does not
+Economy, production, construction, combat
+  ok  gatherers mine, machine shop refills components and stops at buffer
+  ok  confirmed batch is paid, produced and old units keep their loadout
+  ok  two gatherers build 1.6x faster; worker death triggers reassignment; no gatherers -> free emergency gatherer
+  ok  power overload slows the factory and artillery fires indirectly
+  ok  combat ends the match at HQ destruction and win condition is reported
+  ok  level modifiers match the campaign table
+
+14 engine tests passed.

@@ -1,0 +1,16 @@
+model_started_at_utc=2026-12-21T19:17:01Z
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com
+CONNECT chatgpt.com

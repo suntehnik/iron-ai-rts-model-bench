@@ -1,0 +1,5 @@
+
+> iron-voice-frontline@1.0.0 preview
+> node server/prod-server.mjs
+
+Iron Voice RTS server listening at http://127.0.0.1:4173

@@ -1,0 +1,43 @@
+
+> robofront@0.1.0 test
+> npm run build && node --test tests/sim.test.mjs
+
+
+> robofront@0.1.0 build
+> node scripts/build.mjs
+
+
+  dist/bundle.js      174.8kb
+  dist/bundle.js.map  310.9kb
+
+⚡ Done in 27ms
+
+  dist/sim.mjs  72.2kb
+
+⚡ Done in 11ms
+
+  dist/llm.mjs  24.8kb
+
+⚡ Done in 2ms
+build ok
+✔ design stats and physical constraints (2.332767ms)
+✔ deterministic simulation (1621.295565ms)
+✔ economy: mining, delivery, components, energy (237.877229ms)
+✔ production batches snapshot the design (22.056147ms)
+✔ combat: damage, wrecks, victory by HQ destruction (31.857265ms)
+✔ tactics: retreat heals at base, harass targets workers (28.32309ms)
+✔ maps: connectivity, terrain, pads for every level (39.863935ms)
+✔ fog of war and line of sight (7.591072ms)
+✔ construction rules (22.655191ms)
+✔ free worker when none left (6.53413ms)
+✔ structured action validation (2.867086ms)
+✔ mock LLM: fixed responses, metering, limit (14.198394ms)
+✔ headless matches finish; level 1 is winnable, level 7 is hard (28215.106415ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30358.449901

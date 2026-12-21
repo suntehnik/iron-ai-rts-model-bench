@@ -1,0 +1,23 @@
+
+> mechfront@1.0.0 test
+> node tests/engine.test.mjs
+
+✔ validated engineering affects later units and preserves existing equipment (24.646048ms)
+✔ a noisy equipment transcript upgrades the blueprint and preserves tactics and queued loadouts (1.905384ms)
+✔ rejects invalid provider output and arbitrary action fields (0.949335ms)
+✔ text tactics change movement using the same clock, without a network call (2.69027ms)
+✔ harvesting, power and queue cancellation operate through the engine (14.84318ms)
+✔ repeated matches are deterministic and a reinforced deployment can win (38.027981ms)
+✔ an unattended match can end in defeat (18.328956ms)
+✔ campaign terrain is seeded, stays connected and changes movement and fire (525.39727ms)
+✔ workers build, pause under fire, return to mining, and cancel frames at 75 percent (52.418608ms)
+✔ crystal deliveries, radar and advanced parts respect campaign prerequisites (16.876301ms)
+✔ headless campaign strategy clears seven operations with tactical adaptation (632.105103ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1343.99546

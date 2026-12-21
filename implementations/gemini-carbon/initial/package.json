@@ -1,0 +1,26 @@
+{
+  "name": "iron-voice-frontline",
+  "version": "1.0.0",
+  "description": "Isometric RTS with Voice & Text GenAI Constructor/Tactician Agents (Sections 1-11)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "node server/prod-server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types tests/unit.test.ts",
+    "test:balance": "node --experimental-strip-types tests/balance.test.ts",
+    "test:e2e": "node tests/e2e.mjs",
+    "test": "npm run typecheck && npm run test:unit && npm run test:balance && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "5.3.1",
+    "@fontsource/rubik": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

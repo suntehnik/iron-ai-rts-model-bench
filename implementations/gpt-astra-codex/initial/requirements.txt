@@ -1,0 +1,6 @@
+cffi==2.1.1
+pycparser==3.12
+srt==3.5.3
+tqdm==4.70.2
+vosk==0.3.45
+websockets==17.4

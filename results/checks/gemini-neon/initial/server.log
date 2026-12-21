@@ -1,0 +1,5 @@
+
+> iron-directive@1.0.0 serve
+> /opt/web-game/venv/bin/python server/voice_server.py --port 8765
+
+Iron Directive Voice+Web Server listening on http://127.0.0.1:8765 (dist=/work/review/003/dist)

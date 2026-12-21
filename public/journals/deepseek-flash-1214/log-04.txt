@@ -1,0 +1,4 @@
+model_started_at_utc=2026-12-21T09:23:10Z
+CONNECT opencode.ai
+CONNECT opencode.ai
+CONNECT opencode.ai

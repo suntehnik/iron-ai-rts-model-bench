@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+dist/voice.wav
+dist/browser.s16le
+dist/smoke.json
+dist/*.png
+dist/game.js
+dist/xdg/
+dist/test-ipc.so

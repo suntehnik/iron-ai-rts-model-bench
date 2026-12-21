@@ -1,0 +1,5 @@
+
+> steel-minds-rtx@0.2.0 start
+> node tools/serve.mjs
+
+Steel Minds: http://localhost:8080

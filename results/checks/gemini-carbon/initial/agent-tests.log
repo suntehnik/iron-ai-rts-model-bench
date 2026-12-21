@@ -1,0 +1,7 @@
+
+> iron-voice-frontline@1.0.0 test:unit
+> node --experimental-strip-types tests/unit.test.ts
+
+Running Core Engine, Section 8 Prototype & Section 11 Expansion unit tests...
+Section 8 Prototype headless match PASS: Player won in 90.2s
+ALL CORE, SECTION 8 & SECTION 11 UNIT TESTS PASSED!

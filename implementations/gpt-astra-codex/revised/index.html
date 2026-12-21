@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Робофронт • Тактическая мастерская</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="world" width="1672" height="941"></canvas>
+    <main id="hud">
+      <div class="plate strip" id="resources"></div>
+      <div class="strip plate" id="controls">
+        <button id="level"><i data-icon="flag"></i><span>Полигон</span></button><span id="clock">00:00</span>
+        <button id="speed">×1</button><button id="pause" title="Пауза · Пробел" data-icon="pause"></button
+        ><button id="menu" title="Меню" data-icon="menu"></button>
+      </div>
+      <div class="plate" id="radar"><canvas id="mini" width="265" height="204"></canvas></div>
+      <section class="plate" id="status">
+        <button id="orders"><i data-icon="cross"></i><span></span><i data-icon="right"></i></button>
+        <button id="factory"><i data-icon="factory"></i><span></span><i data-icon="right"></i></button>
+        <div class="progress"><div id="progress"></div></div>
+      </section>
+      <div id="toast" role="status"></div>
+      <section id="deck">
+        <article class="plate" id="model">
+          <button id="inspect">
+            <strong id="modelName"></strong><canvas id="tank" width="260" height="132"></canvas>
+          </button>
+          <div id="stats"></div>
+        </article>
+        <article class="plate" id="console">
+          <canvas id="portrait" width="156" height="143"></canvas>
+          <form id="command">
+            <button type="button" id="mic" title="Голосовой приказ" data-icon="mic"></button>
+            <div class="field">
+              <input
+                autocomplete="off"
+                placeholder="Приказ агенту…"
+                aria-label="Приказ агенту"
+                maxlength="240"
+                id="text"
+              /><button title="Отправить" data-icon="send"></button>
+            </div>
+          </form>
+          <div id="slots"></div>
+        </article>
+      </section>
+      <section id="panel" class="plate" hidden></section>
+      <div id="tip" class="plate" hidden></div>
+      <div id="shade" hidden><section id="modal" class="plate"></section></div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

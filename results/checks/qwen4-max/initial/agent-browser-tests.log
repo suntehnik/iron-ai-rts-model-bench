@@ -1,0 +1,39 @@
+
+> robofront@0.1.0 test:ui
+> npm run build && node tests/ui.test.mjs
+
+
+> robofront@0.1.0 build
+> node scripts/build.mjs
+
+
+  dist/bundle.js      174.8kb
+  dist/bundle.js.map  310.9kb
+
+⚡ Done in 27ms
+
+  dist/sim.mjs  72.2kb
+
+⚡ Done in 10ms
+
+  dist/llm.mjs  24.8kb
+
+⚡ Done in 3ms
+build ok
+ok - start screen renders
+ok - simulation runs
+ok - canvas renders factions & terrain
+ok - text instruction -> confirm modal -> design applied
+ok - design change applies to next batch only
+ok - tactics instruction executed by engine
+ok - invalid design rejected by engine
+ok - construction by worker
+ok - coin ledger meters AI calls
+ok - HUD panels do not overlap
+ok - no console errors
+ok - i18n switch en/it
+ok - campaign level 3 loads with terrain and fog
+ok - AI vs AI spectator mode
+ok - voice command via offline Vosk ASR
+
+ALL UI TESTS PASSED

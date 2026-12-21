@@ -1,0 +1,19 @@
+
+> robofront@1.0.0 smoke
+> mkdir -p dist && ffmpeg -loglevel error -y -i tests/command-ru.wav -af adelay=500:all=1,apad=pad_dur=3 -ar 48000 dist/voice.wav && node tests/smoke.js
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.inputValue: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-key="gun"]')
+
+    at /work/review/005/tests/smoke.js:27:27 {
+  log: [ `  - waiting for locator('[data-key="gun"]')` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
+browser_exit=1

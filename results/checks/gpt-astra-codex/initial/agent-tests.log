@@ -1,0 +1,27 @@
+
+> robofront@1.0.0 test
+> node --test --test-isolation=none tests/*.test.js
+
+✔ fixed replies and strict validation (13.417139ms)
+✔ old units and queued machines keep their design (1.980532ms)
+✔ compromise, spending limit and physical restrictions (1.244273ms)
+✔ service limit blocks new orders without changing tactics (2.291163ms)
+✔ income, power, battle and deterministic outcome (650.168606ms)
+✔ generated maps have clear six-cell corridors and navigable routes (346.078194ms)
+✔ forest blocks sight and direct fire, rocks only block movement (3.391077ms)
+✔ difficulty and neutral spectator (69.417482ms)
+✔ worker construction, two jobs, damage, cancellation and free recovery (38.39262ms)
+✔ buildings, radar intelligence, tier restrictions and crystal deliveries (114.113612ms)
+✔ fixture context, voice-style orders and refinements in three locales (3.555992ms)
+✔ swamp travel, chassis clearance and a heavy detour (3.150756ms)
+✔ repeat, construction effects and tier-two parts (6.52309ms)
+✔ counterplay on level 7 with artillery under a rules-based commander (392.129202ms)
+✔ start, command, preview, confirm, pause, campaign and restart in a DOM stub (302.120021ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1975.309875

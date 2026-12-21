@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROBOFRONT — RTS с ИИ-конструктором</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="chip" title="Metal"><span class="ico">⬡</span><span id="resMetal">0</span></div>
+    <div class="chip" title="Components"><span class="ico">⚙</span><span id="resComp">0</span></div>
+    <div class="chip hidden" id="cryBox" title="Crystals"><span class="ico cry">◆</span><span id="resCry">0</span></div>
+    <div class="chip" title="Energy"><span class="ico en">⚡</span><span id="resEnergy">0</span></div>
+    <div class="chip" title="Population"><span class="ico">👥</span><span id="resPop">0</span></div>
+    <div id="levelName"></div>
+    <div id="gameTime">0:00</div>
+    <div class="chip coins" id="coinChip" title="AI coins"><span class="ico coin">🪙</span><span id="coinBalance">100</span><span class="sub" id="coinSpent">0/60</span></div>
+    <div class="spacer"></div>
+    <button id="pauseBtn" class="ctl" title="Pause">⏸</button>
+    <button id="speedBtn" class="ctl" title="Speed">1×</button>
+    <button id="menuBtn" class="ctl" data-i18n="menu">Меню</button>
+  </div>
+  <div id="log"></div>
+  <div id="fogHint" class="hint hidden" data-i18n="fogHint"></div>
+  <div id="spectatorBanner" class="hint hidden" data-i18n="spectator"></div>
+  <div id="pausedTag" class="hidden" data-i18n="paused">Пауза</div>
+
+  <canvas id="minimap" width="220" height="132"></canvas>
+
+  <div id="prodPanel" class="panel">
+    <div class="pHead" data-i18n="production">Производство</div>
+    <div class="row">
+      <label data-i18n="batch">Партия</label>
+      <select id="batchSize"><option>2</option><option selected>4</option><option>6</option><option>8</option></select>
+      <button id="launchBatch" class="primary" data-i18n="launchBatch">Выпустить партию</button>
+    </div>
+    <div class="row small"><span data-i18n="queue">Очередь</span>: <span id="queueList"></span></div>
+    <div class="row">
+      <span><span data-i18n="workers">Добытчики</span>: <b id="workerCount">0</b></span>
+      <button id="orderWorker" data-i18n="orderWorker">+ добытчик (30)</button>
+      <button id="makeComp" data-i18n="makeComponents">Компоненты (20→10)</button>
+    </div>
+    <div class="row">
+      <span data-i18n="build">Строительство</span>
+      <select id="siteSelect">
+        <option value="base" data-i18n="siteBase">база</option>
+        <option value="forward" data-i18n="siteForward">передовая</option>
+        <option value="north" data-i18n="siteNorth">север</option>
+        <option value="south" data-i18n="siteSouth">юг</option>
+      </select>
+    </div>
+    <div id="buildGrid"></div>
+    <div id="frameList"></div>
+    <div class="row hidden" id="crystalRow">
+      <span data-i18n="crystalReserve">Резерв кристаллов</span>
+      <input id="cryReserve" type="number" min="0" max="300" step="10" value="40">
+    </div>
+  </div>
+
+  <div id="agentPanel" class="panel">
+    <div class="agentHead">
+      <canvas id="portrait" width="64" height="64"></canvas>
+      <div class="agentTitle">
+        <b data-i18n="agent">Инженер-агент</b>
+        <div id="micStatus" class="small" data-i18n="micHint">Нажмите и говорите</div>
+      </div>
+      <button id="micBtn" title="Mic">🎤</button>
+      <canvas id="wave" width="90" height="26"></canvas>
+    </div>
+    <div id="intelRow" class="small intel hidden"></div>
+    <div id="transcript" class="transcript"></div>
+    <div id="agentReply" class="reply"></div>
+    <div class="row">
+      <input id="instrInput" data-i18n-ph="instructionPh" placeholder="Инструкция…">
+      <button id="sendBtn" class="primary" data-i18n="send">Отправить</button>
+    </div>
+    <div class="bars">
+      <div class="barRow"><span data-i18n="armor">БРОНЯ</span><div class="track"><div id="bar-armor" class="fill cur"></div><div id="barP-armor" class="fill next"></div></div></div>
+      <div class="barRow"><span data-i18n="power">МОЩЬ</span><div class="track"><div id="bar-power" class="fill cur"></div><div id="barP-power" class="fill next"></div></div></div>
+      <div class="barRow"><span data-i18n="speed">СКОРОСТЬ</span><div class="track"><div id="bar-speed" class="fill cur"></div><div id="barP-speed" class="fill next"></div></div></div>
+    </div>
+    <div class="designRow">
+      <select id="sel-chassis" title="chassis"></select>
+      <select id="sel-armor" title="armor"></select>
+      <select id="sel-weapon" title="weapon"></select>
+      <select id="sel-engine" title="engine"></select>
+      <select id="sel-module" title="module"></select>
+      <button id="applyDesign" data-i18n="apply">Применить</button>
+    </div>
+    <div class="tacRow">
+      <button id="tacAttack" data-i18n="attack">Наступать</button>
+      <button id="tacDefend" data-i18n="defend">Оборона</button>
+      <button id="tacRetreat" data-i18n="retreat">Отступить</button>
+      <button id="tacHarass" data-i18n="harass">Рейд</button>
+    </div>
+    <div class="row small coinRow">
+      <span data-i18n="aiSpent">ИИ-расход</span>: <span id="coinSpent2"></span>
+      <button id="coinToggle" class="link">ℹ</button>
+      <select id="aiLimit" title="AI limit"><option value="30">30</option><option value="60" selected>60</option><option value="120">120</option></select>
+    </div>
+    <div id="coinDetails" class="small hidden"></div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modalBox">
+      <h3 data-i18n="confirmTitle">Подтверждение изменения</h3>
+      <div class="previewRow">
+        <div class="previewCell"><canvas id="previewCur" width="140" height="80"></canvas><div class="small" data-i18n="current">Сейчас</div></div>
+        <div class="previewCell"><canvas id="previewNext" width="140" height="80"></canvas><div class="small" data-i18n="proposed">Предложено</div></div>
+      </div>
+      <div id="confirmBody"></div>
+      <div id="confirmWarn" class="warn"></div>
+      <div id="confirmNote" class="small"></div>
+      <div class="row end">
+        <button id="confirmCancel" data-i18n="cancel">Отмена</button>
+        <button id="confirmOk" class="primary" data-i18n="confirm">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="endOverlay" class="modal hidden">
+    <div class="modalBox center">
+      <h2 id="endTitle"></h2>
+      <div id="endStats"></div>
+      <div class="row center">
+        <button id="nextLevelBtn" class="primary hidden" data-i18n="nextLevel">Следующий уровень</button>
+        <button id="retryBtn" data-i18n="retry">Переиграть</button>
+        <button id="endMenuBtn" data-i18n="menu">Меню</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="startScreen">
+  <div class="startBox">
+    <div class="langRow">
+      <button id="lang-ru" class="langBtn">RU</button>
+      <button id="lang-en" class="langBtn">EN</button>
+      <button id="lang-it" class="langBtn">IT</button>
+    </div>
+    <h1 data-i18n="title">ROBOFRONT</h1>
+    <p class="subtitle" data-i18n="subtitle"></p>
+    <p class="help small" data-i18n="help"></p>
+    <div id="levelGrid"></div>
+    <div class="row startOpts">
+      <label><input type="checkbox" id="spectateChk"> <span data-i18n="aiVsAi">ИИ против ИИ</span></label>
+      <label><span data-i18n="aiLimit">Лимит ИИ</span>
+        <select id="aiLimitStart"><option value="30">30</option><option value="60" selected>60</option><option value="120">120</option></select>
+      </label>
+    </div>
+    <button id="startBtn" class="primary big" data-i18n="start">В бой</button>
+    <img id="mockupThumb" src="assets/mockup.png" alt="mockup">
+  </div>
+</div>
+
+<script src="dist/bundle.js"></script>
+</body>
+</html>

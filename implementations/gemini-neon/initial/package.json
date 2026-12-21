@@ -1,0 +1,31 @@
+{
+  "name": "iron-directive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isometric cartoon RTS with GenAI robot designer & tactical commander agents and voice control",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "serve": "/opt/web-game/venv/bin/python server/voice_server.py --port 8765",
+    "typecheck": "tsc --noEmit",
+    "test:engine": "node --experimental-strip-types tests/engine.test.ts",
+    "test:llm": "node --experimental-strip-types tests/llm-fixtures.test.ts",
+    "test:balance": "node --experimental-strip-types tests/balance.test.ts",
+    "test:browser": "node tests/browser.e2e.mjs",
+    "test": "npm run typecheck && npm run test:engine && npm run test:llm && npm run test:balance"
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "5.3.1",
+    "@fontsource/rubik": "5.3.1",
+    "@fontsource/russo-one": "5.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

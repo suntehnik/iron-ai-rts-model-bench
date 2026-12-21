@@ -1,0 +1,6 @@
+
+> mechfront@1.0.0 test:browser
+> PLAYWRIGHT_BROWSERS_PATH=/opt/web-game/browser node tests/browser.test.cjs
+
+Browser artifacts: /work/review/followup-4RP6PjhH/artifacts/browser/run-8KifoF
+Browser passed: prepare-microphone, launch-chromium, start-local-server, battlefield-and-pause, text-preview-refine-and-apply, factory-queue, tactical-plan-and-cancel, microphone-transcribe-and-apply, voice-build-and-previous-batch, campaign-language-and-mobile, local-only-and-no-page-errors
