@@ -1,0 +1,73 @@
+
+> foundry-front@1.0.0 test
+> node --test "tests/*.test.ts"
+
+✔ offline interpreter understands orders in three languages (156.352947ms)
+✔ speech recogniser output is good enough to act on (2.170706ms)
+✔ design orders wait for confirmation, tactics apply at once (65.651945ms)
+✔ cancel drops the proposal (13.533562ms)
+✔ contradictory wishes produce two concrete compromises (offline) (14.50548ms)
+✔ fixed replies: brief example, confirmation by choice (6.471708ms)
+✔ invented parts, fields and bonuses from a model are refused (4.326481ms)
+✔ a physically impossible design from a model is rejected by the engine (3.564681ms)
+✔ a broken reply changes nothing (3.795103ms)
+✔ the engine enforces the price limit even if the model ignores it (10.728509ms)
+✔ an engineer cannot command and a commander cannot spend (7.999166ms)
+✔ limit reached: no new requests, the last plan goes on (3.802215ms)
+✔ the same request is never charged twice (0.206773ms)
+✔ HTTP provider: a technical retry reuses the request id (62.758691ms)
+✔ HTTP provider: a dead service leaves the plan in place and costs nothing (3.417223ms)
+✔ agent context is short and does not leak what fog hides (50.926757ms)
+✔ autonomous calls are rate limited and never spend resources (127.213144ms)
+✔ every interface string exists in ru, en and it with the same placeholders (2.878756ms)
+✔ a follow-up refines the proposal instead of starting over (38.023444ms)
+✔ a brand new order does not inherit the wishes of the previous proposal (13.283199ms)
+✔ armour and a long gun cost speed and money (2.162515ms)
+✔ a stronger drive is not a free fix (0.391767ms)
+✔ physical limits are enforced (1.592649ms)
+✔ overheating lowers the rate of fire and cooling restores it (0.350666ms)
+✔ every listed design is valid and there are many of them (22.77029ms)
+✔ solver: the example of the brief yields a concrete compromise (10.720445ms)
+✔ solver keeps what the player did not mention (8.73751ms)
+✔ no single design wins every equal-cost fight (6531.314993ms)
+✔ health and static files (326.370002ms)
+✔ speech: the recorded Russian command becomes a usable order (3628.353078ms)
+ℹ free: "после перед объёме постав т о боги пушкин"; game vocabulary: "усиль переднюю броню поставь дальнобойные пушку"
+✔ speech: bad uploads are refused (52.523599ms)
+✔ LLM proxy adds the key on the server and caches by request id (68.442088ms)
+✔ other sites cannot use the API (5.332451ms)
+✔ the simulation is deterministic (3263.668965ms)
+✔ miners gather metal and the factory spends it on batches (229.319617ms)
+✔ a design change applies to the next batch; built machines keep theirs (175.749906ms)
+✔ cancelling a batch refunds the machine on the line (3.810609ms)
+✔ the engine refuses impossible actions (3.641374ms)
+✔ frontal armour helps from ahead and not from behind (13.686501ms)
+✔ losing every miner does not end the economy (141.638007ms)
+✔ a power shortage slows the base down (336.039565ms)
+✔ redesigning changes the outcome against the same opponent (7537.875983ms)
+✔ destroying the HQ wins the match (2.056433ms)
+✔ every generated map connects the HQs and all deposits by a corridor six cells wide (321.625001ms)
+✔ early maps are mirrored, late ones favour the enemy; crystals start on level 4 (6.322507ms)
+✔ forest blocks sight and fire, rock only movement, swamp slows the heavy more (0.547363ms)
+✔ a heavy chassis does not fit a gap that a light one passes (43.563722ms)
+✔ buildings block the way and free it when gone (0.850059ms)
+✔ fog: a forest hides the enemy, and only a spotter lets a mortar shoot over it (109.316274ms)
+✔ the radar module widens the view by 1.3 (10.908161ms)
+✔ a miner raises a building: paid at once, progress only while the worker is there (394.665658ms)
+✔ a builder under fire falls back, a dead one is replaced, the frame keeps its progress (438.21171ms)
+✔ two workers build 1.6× faster; at most two sites; cancelling returns 75% (340.298239ms)
+✔ a turret defends, a dock repairs, a drop-off shortens the trip, radar counts the enemy (57.117662ms)
+✔ level unlocks: what may be built grows with the campaign (0.132099ms)
+✔ campaign difficulty: income, chassis, garrison, HQ, artillery, second factory (36.082784ms)
+✔ the garrison stays home (1234.873251ms)
+✔ crystals: only contested, half speed, 25 per trip, gathered up to the reserve (189.47175ms)
+✔ tier-2 parts cost crystals and need the laboratory from level 6 (24.132558ms)
+✔ machines do not end up inside forest or rock (5176.245007ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13036.615264

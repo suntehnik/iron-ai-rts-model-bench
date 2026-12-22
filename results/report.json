@@ -1,6 +1,6 @@
 {
   "experiment_id": "2026-12-21",
-  "generated_at_utc": "2026-12-22T16:48:50.555473+00:00",
+  "generated_at_utc": "2026-12-22T22:33:44.365439+00:00",
   "summary": {
     "slots": 9,
     "completed": 7,
@@ -12,10 +12,10 @@
     "billing_note": "Использованы подписки OpenCode Go, Antigravity и Codex через ChatGPT. Платный резерв OpenCode Go и дополнительные кредиты Antigravity отключены. Независимая выписка биллинга недоступна. API‑эквивалент включает частичные попытки. Пилоты в сумму не входят. Интервал учитывает неопределённый TTL записи кэша Qwen4 Max.",
     "claude_code": {
       "experiment_id": "2026-12-22-claude",
-      "completed": 1,
-      "partial": 1,
+      "completed": 2,
+      "partial": 0,
       "opus_api_equivalent_usd": "19.7570246",
-      "sonnet_observed_api_equivalent_usd": "0.933426"
+      "sonnet_observed_api_equivalent_usd": "7.4171173"
     },
     "followup_api_equivalent_usd": "9.6968979",
     "combined_api_equivalent_usd": "42.642701664",
@@ -38,7 +38,7 @@
     "Исполнены тесты, поставленные авторами игр. Их сценарии различаются. Полная рубрика 100 баллов, баланс матча, качество визуала и отдельная сквозная проверка тактики в общей методике не оценены. Итоговый рейтинг не выводится."
   ],
   "publication_notes": [
-    "В реестре доступны восемь браузерных игр. В серии 21 декабря у Sonnet 5.5 сохранился частичный код, а Opus 5.5 остановился до старта по квоте.",
+    "В реестре доступны девять браузерных игр. В серии 21 декабря у Sonnet 5.5 сохранился частичный код, а Opus 5.5 остановился до старта по квоте.",
     "Для Astra и Sol реестр открывает версии после обратной связи. Метрики и выводы основного сравнения относятся к первым попыткам.",
     "Firebase Hosting обслуживает статические файлы. Локальные Vosk, WebSocket и серверная озвучка доступны при запуске соответствующих оригинальных проектов; в публикации опирайтесь на текстовый ввод. Web Speech зависит от браузера.",
     "Контрольные метрики используют тарифы, зафиксированные в эксперименте. API-эквивалент — оценка объёма работы, фактическое списание по выписке осталось неизвестным."
@@ -470,6 +470,7 @@
         "api_tariff_source": "https://platform.claude.com/docs/en/about-claude/pricing",
         "observation": "Claude Code 2.1.355, подписка Pro. В чистой VM прошли сборка, 39 модульных тестов и полный сценарий Chromium, включая голосовой приказ из WAV.",
         "stored_user_prompt_verified": true,
+        "usage_is_lower_bound": false,
         "evaluation": {
           "install": 0,
           "test": 0,
@@ -483,27 +484,30 @@
       "model": "claude-sonnet-5-6",
       "name": "Claude Sonnet 5.6",
       "slug": "claude-sonnet-5-6",
-      "status": "partial_quota",
+      "status": "completed",
       "route": "claude-code",
-      "game_title": null,
-      "voice": null,
-      "game": null,
-      "preview": null,
+      "game_title": "Кузница фронта",
+      "voice": "Текстовый ввод · голос зависит от браузера, локальный Vosk требует сервера",
+      "game": "games/claude-sonnet-5-6/index.html",
+      "preview": "previews/claude-sonnet-5-6.png",
       "comparison_eligible": false,
       "initial": {
-        "active_seconds": 943.585634,
-        "total_observed_tokens": 2063229,
-        "api_equivalent_usd": "0.933426",
+        "active_seconds": 5380.420222,
+        "total_observed_tokens": 21004233,
+        "api_equivalent_usd": "7.4171173",
         "api_tariff_source": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "observation": "Промежуточный результат. Прогон остановлен по общей квоте Claude. В исходниках ещё нет index.html и сквозного теста. Независимый запуск модульных тестов нашёл 0 тестов. Токены и API-эквивалент рассчитаны по сохранившимся ответам.",
+        "observation": "Прогон возобновлён в той же сессии после сброса квоты. В чистой VM прошли проверка типов, 60 модульных тестов, сборка и 11 сквозных проверок Chromium, включая голосовой приказ. Время включает оба сегмента. Токены и API-эквивалент приведены как нижняя граница по счётчику CLI и записям запросов.",
         "stored_user_prompt_verified": true,
+        "usage_is_lower_bound": true,
         "evaluation": {
           "install": 0,
+          "typecheck": 0,
           "test": 0,
-          "build": 1,
-          "e2e": 1
+          "build": 0,
+          "e2e": 0
         }
-      }
+      },
+      "journal": "journals/claude-sonnet-5-6/index.html"
     }
   ]
 }

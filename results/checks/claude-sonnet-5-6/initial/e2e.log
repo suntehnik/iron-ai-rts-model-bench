@@ -1,0 +1,17 @@
+
+> foundry-front@1.0.0 e2e
+> node tests/e2e/run.mjs
+
+ok   menu: campaign, three languages (1.4 s)
+ok   arena: miners bring metal, the factory builds machines (1.0 s)
+ok   voice order: recognised, shown with cost and stats, not applied before confirmation (8.2 s)
+ok   confirmation changes the design for the next batches, and the machines reach the field (1.0 s)
+ok   typed tactical order goes to the commander and is applied at once (1.0 s)
+ok   fixed LLM replies: an impossible wish is rejected, a broken reply changes nothing (4.6 s)
+ok   usage window counts the calls made (0.3 s)
+ok   campaign: fog of war, victory, next level, saved progress (7.4 s)
+ok   campaign: a building ordered from the panel is raised by a miner (1.0 s)
+ok   AI against AI: both sides build and fight, the spectator sees everything (2.4 s)
+ok   no errors in the browser console (0.0 s)
+
+all checks passed

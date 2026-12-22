@@ -1,0 +1,30 @@
+
+> foundry-front@1.0.0 build
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    0.89 kB │ gzip:  0.55 kB
+dist/assets/rubik-cyrillic-800-normal-wonQiwhm.woff2               7.85 kB
+dist/assets/rubik-cyrillic-600-normal-AdySaCq0.woff2               7.90 kB
+dist/assets/roboto-condensed-cyrillic-400-normal-Bgns473E.woff     9.69 kB
+dist/assets/rubik-cyrillic-800-normal-DocVmW4N.woff                9.85 kB
+dist/assets/rubik-cyrillic-600-normal-CtS_KWzi.woff                9.89 kB
+dist/assets/roboto-condensed-cyrillic-700-normal-BGMkBBYx.woff    10.01 kB
+dist/assets/roboto-condensed-cyrillic-400-normal-_T2aQlWs.woff2   11.80 kB
+dist/assets/roboto-condensed-cyrillic-700-normal-9RN-Z7cI.woff2   12.14 kB
+dist/assets/rubik-latin-600-normal-7iWW07_k.woff2                 19.06 kB
+dist/assets/rubik-latin-800-normal-BtaGuVpR.woff2                 19.06 kB
+dist/assets/roboto-condensed-latin-400-normal-D2e7XwB1.woff       19.57 kB
+dist/assets/roboto-condensed-latin-700-normal-BOl6B_hI.woff       19.73 kB
+dist/assets/roboto-condensed-latin-400-normal-BICmKrXV.woff2      20.82 kB
+dist/assets/roboto-condensed-latin-700-normal-DRbp0YnP.woff2      21.12 kB
+dist/assets/rubik-latin-800-normal-Dq1miTTj.woff                  24.17 kB
+dist/assets/rubik-latin-600-normal-Bd1rsTk4.woff                  24.21 kB
+dist/assets/index-Cm0-zB4v.css                                    12.34 kB │ gzip:  3.44 kB
+dist/assets/index-I5ehINpr.js                                    230.29 kB │ gzip: 81.61 kB
+
+✓ built in 158ms
