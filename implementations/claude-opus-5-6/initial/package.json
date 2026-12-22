@@ -1,0 +1,27 @@
+{
+  "name": "robot-foundry-rts",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "assets": "node scripts/bake-assets.ts",
+    "test": "node --test tests/*.test.ts",
+    "balance": "node scripts/balance.ts",
+    "e2e": "node scripts/e2e.mjs",
+    "orders": "node scripts/orders.ts"
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "5.3.1",
+    "@fontsource/rubik": "5.3.1",
+    "@fontsource/russo-one": "5.3.1"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

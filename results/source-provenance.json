@@ -58,5 +58,11 @@
     "stage": "initial",
     "published_files": 39,
     "source_archive_sha256": "8bac8b23354fa7d232c3a8c9dae0e2533e2d69edfc6de798de70fa9463d5fd0c"
+  },
+  {
+    "implementation": "claude-opus-5-6",
+    "stage": "initial",
+    "published_files": 66,
+    "source_archive_sha256": "1749484831fed22ec7480fe73eb4ef1e914ee32ba03359e68ea5b663908982b4"
   }
 ]

@@ -1,0 +1,8 @@
+{
+  "asr": [],
+  "tts": false,
+  "llm": {
+    "configured": false,
+    "model": null
+  }
+}

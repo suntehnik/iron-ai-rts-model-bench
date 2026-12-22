@@ -2,7 +2,7 @@
 
 [Каталог игр](https://iron-ai-rts-model-bench.web.app/) · [Итоговый отчёт](https://iron-ai-rts-model-bench.web.app/report.html) · [Материалы](https://iron-ai-rts-model-bench.web.app/materials.html) · [Журналы](https://iron-ai-rts-model-bench.web.app/journals/index.html)
 
-В эксперименте 21 декабря 2026 года модели получили один бриф, макет и промпт. Семь игр завершены. Claude Sonnet оставил частичную реализацию. Слот Claude Opus остановился до начала по квоте. Версии Astra и Sol после обратной связи сохранены рядом с исходными.
+В сериях 21–22 декабря 2026 года модели получили один бриф, макет и промпт. Готовы восемь игр, включая «Железный голос» от Claude Opus 5.6. Версии Astra и Sol после обратной связи сохранены рядом с исходными. Sonnet 5.6 приостановлен по общей квоте Claude.
 
 | Модель | Исходники | Демо | Сессия |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@
 | Claude Sonnet 5.5 | [Исходная версия](implementations/claude-sonnet/initial) | — | [Журналы](https://iron-ai-rts-model-bench.web.app/journals/claude-sonnet/index.html) |
 | Gemini Carbon | [Исходная версия](implementations/gemini-carbon/initial) | [Играть](https://iron-ai-rts-model-bench.web.app/games/gemini-carbon/index.html) | [Журналы](https://iron-ai-rts-model-bench.web.app/journals/gemini-carbon/index.html) |
 | Gemini Neon | [Исходная версия](implementations/gemini-neon/initial) | [Играть](https://iron-ai-rts-model-bench.web.app/games/gemini-neon/index.html) | [Журналы](https://iron-ai-rts-model-bench.web.app/journals/gemini-neon/index.html) |
+| Claude Opus 5.6 | [Исходная версия](implementations/claude-opus-5-6/initial) | [Играть](https://iron-ai-rts-model-bench.web.app/games/claude-opus-5-6/index.html) | [Журналы](https://iron-ai-rts-model-bench.web.app/journals/claude-opus-5-6/index.html) |
+| Claude Sonnet 5.6 | Прогон на паузе по квоте | — | — |
 
 ## Содержимое
 

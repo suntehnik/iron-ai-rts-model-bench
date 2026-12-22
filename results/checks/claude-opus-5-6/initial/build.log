@@ -1,0 +1,28 @@
+
+> robot-foundry-rts@0.2.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                0.89 kB │ gzip:  0.52 kB
+dist/js/russo-one-cyrillic-400-normal-BXZIn0h3.woff2           4.49 kB
+dist/js/russo-one-cyrillic-400-normal-rRbrNFRA.woff            6.28 kB
+dist/js/russo-one-latin-400-normal-BfOuQF9V.woff2              7.34 kB
+dist/js/roboto-condensed-cyrillic-400-normal-Bgns473E.woff     9.69 kB
+dist/js/roboto-condensed-cyrillic-700-normal-BGMkBBYx.woff    10.01 kB
+dist/js/russo-one-latin-400-normal-CosRecV9.woff              10.12 kB
+dist/js/roboto-condensed-cyrillic-400-normal-_T2aQlWs.woff2   11.80 kB
+dist/js/roboto-condensed-cyrillic-700-normal-9RN-Z7cI.woff2   12.14 kB
+dist/js/roboto-condensed-latin-400-normal-D2e7XwB1.woff       19.57 kB
+dist/js/roboto-condensed-latin-700-normal-BOl6B_hI.woff       19.73 kB
+dist/js/roboto-condensed-latin-400-normal-BICmKrXV.woff2      20.82 kB
+dist/js/roboto-condensed-latin-700-normal-DRbp0YnP.woff2      21.12 kB
+dist/js/bake.worker-5vszpWbS.js                               29.55 kB
+dist/js/trial.worker-BekfdGo0.js                              57.32 kB
+dist/js/index-C4KQagoW.css                                    18.19 kB │ gzip:  5.26 kB
+dist/js/index-D9mSlfuZ.js                                    247.83 kB │ gzip: 93.91 kB
+
+✓ built in 254ms
