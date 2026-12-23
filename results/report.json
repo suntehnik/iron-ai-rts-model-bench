@@ -1,30 +1,31 @@
 {
   "experiment_id": "2026-12-21",
-  "generated_at_utc": "2026-12-23T10:41:42.479472+00:00",
+  "generated_at_utc": "2026-12-23T13:22:38.625567+00:00",
   "summary": {
-    "slots": 9,
+    "slots": 7,
     "completed": 7,
-    "partial": 1,
-    "not_started": 1,
-    "measured_attempts_api_equivalent_usd": "32.945803764",
-    "measured_attempts_api_equivalent_usd_max": "33.173690514",
+    "partial": 0,
+    "not_started": 0,
+    "measured_attempts_api_equivalent_usd": "27.924639364",
+    "measured_attempts_api_equivalent_usd_max": "28.152526114",
     "additional_billed_usd_confirmed": null,
-    "billing_note": "Использованы подписки OpenCode Go, Antigravity и Codex через ChatGPT. Платный резерв OpenCode Go и дополнительные кредиты Antigravity отключены. Независимая выписка биллинга недоступна. API‑эквивалент включает частичные попытки. Пилоты в сумму не входят. Интервал учитывает неопределённый TTL записи кэша Qwen4 Max.",
+    "billing_note": "Использованы подписки OpenCode Go, Antigravity и Codex через ChatGPT. Платный резерв OpenCode Go и дополнительные кредиты Antigravity отключены. Независимая выписка биллинга недоступна. Пилоты в сумму не входят. Интервал учитывает неопределённый TTL записи кэша Qwen4 Max.",
     "claude_code": {
       "experiment_id": "2026-12-22-claude",
-      "completed": 3,
+      "completed": 4,
       "partial": 0,
       "opus_api_equivalent_usd": "19.7570246",
       "sonnet_observed_api_equivalent_usd": "7.4171173",
-      "sonnet_5_5_api_equivalent_usd": "9.4535434"
+      "sonnet_5_5_api_equivalent_usd": "9.4535434",
+      "opus_5_5_api_equivalent_usd": "13.5677138"
     },
     "followup_api_equivalent_usd": "9.6968979",
-    "combined_api_equivalent_usd": "42.642701664",
-    "combined_api_equivalent_usd_max": "42.870588414"
+    "combined_api_equivalent_usd": "37.621537264",
+    "combined_api_equivalent_usd_max": "37.849424014"
   },
   "independence": {
     "evidence": "Отдельные диски VM, общий снапшот брифа, макета и промпта с зафиксированными SHA‑256, ограниченная сеть. Старые игровые каталоги и рабочие деревья соседних запусков не монтировались.",
-    "finding": "В доступных записях инструментов обращений к каталогам старых реализаций не обнаружено. Sonnet создал две подсессии в собственном прогоне.",
+    "finding": "В доступных записях инструментов обращений к каталогам старых реализаций не обнаружено.",
     "limit": "Результат основан на доступных записях инструментов и конфигурации VM. Удалённые внутренние действия провайдеров вне наблюдения.",
     "claude_sonnet_5_5": "Sonnet 5.5 через Claude Code стартовал в новой VM с пустой рабочей папкой и без данных Antigravity. Побайтовое совпадение промпта проверено по журналу сессии."
   },
@@ -40,7 +41,7 @@
     "Исполнены тесты, поставленные авторами игр. Их сценарии различаются. Полная рубрика 100 баллов, баланс матча, качество визуала и отдельная сквозная проверка тактики в общей методике не оценены. Итоговый рейтинг не выводится."
   ],
   "publication_notes": [
-    "В реестре доступны десять браузерных игр. В серии Antigravity у Sonnet 5.5 сохранился частичный код, а Opus 5.5 остановился до старта по квоте. Sonnet 5.5 завершил отдельный прогон через Claude Code.",
+    "В реестре доступны десять браузерных игр. Результат Opus 5.5 через Claude Code включён в отчёт.",
     "Для Astra и Sol реестр открывает версии после обратной связи. Метрики и выводы основного сравнения относятся к первым попыткам.",
     "Firebase Hosting обслуживает статические файлы. Локальные Vosk, WebSocket и серверная озвучка доступны при запуске соответствующих оригинальных проектов; в публикации опирайтесь на текстовый ввод. Web Speech зависит от браузера.",
     "Контрольные метрики используют тарифы, зафиксированные в эксперименте. API-эквивалент — оценка объёма работы, фактическое списание по выписке осталось неизвестным."
@@ -318,53 +319,6 @@
       "journal": "journals/qwen4-max/index.html"
     },
     {
-      "model": "claude-opus-5-5-high",
-      "name": "Claude Opus 5.5",
-      "slug": "claude-opus",
-      "status": "stopped_provider_quota",
-      "route": "antigravity-google",
-      "game_title": null,
-      "voice": null,
-      "game": null,
-      "preview": null,
-      "comparison_eligible": false,
-      "initial": {
-        "observation": null,
-        "reason": "Antigravity Anthropic included five-hour quota exhausted",
-        "comparison_deviation": null,
-        "stored_user_prompt_verified": null
-      }
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "name": "Claude Sonnet 5.5",
-      "slug": "claude-sonnet",
-      "status": "partial_quota",
-      "route": "antigravity-google",
-      "game_title": null,
-      "voice": null,
-      "game": null,
-      "preview": null,
-      "comparison_eligible": false,
-      "initial": {
-        "active_seconds": 1561.455409742,
-        "total_observed_tokens": 8533279,
-        "tokens": {
-          "input_tokens": 569722,
-          "output_tokens": 311653,
-          "cache_read_tokens": 7651904
-        },
-        "api_equivalent_usd": "5.0211644",
-        "api_equivalent_usd_max": null,
-        "api_tariff_source": "https://cloud.google.com/model-garden/partner-models/pricing",
-        "observation": "После возобновления исчерпана недельная квота Claude. Сохранились код движка, рендер, голосовые модули и ассеты. Браузерной точки входа нет. Две подсессии первого сегмента исключают попытку из основного сравнения.",
-        "reason": "Antigravity Anthropic weekly included quota at 0%",
-        "comparison_deviation": null,
-        "stored_user_prompt_verified": true
-      },
-      "journal": "journals/claude-sonnet/index.html"
-    },
-    {
       "model": "gemini-4-carbon-high",
       "name": "Gemini Carbon",
       "slug": "gemini-carbon",
@@ -556,6 +510,34 @@
       },
       "date_label": "22–23 декабря",
       "journal": "journals/claude-sonnet-5-5/index.html"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "name": "Claude Opus 5.5 (Claude Code)",
+      "slug": "claude-opus-5-5",
+      "status": "completed",
+      "route": "claude-code",
+      "game_title": null,
+      "voice": null,
+      "game": null,
+      "preview": null,
+      "comparison_eligible": false,
+      "initial": {
+        "active_seconds": 4929.850598,
+        "total_observed_tokens": 21806582,
+        "api_equivalent_usd": "13.5677138",
+        "api_tariff_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "observation": "Единственный прогон в Claude Code 2.1.355 по подписке Pro. Независимая VM воспроизвела сборку, 28 модульных тестов и 24 проверки Chromium, включая голосовую команду через Vosk. Дополнительные кредиты не использовались.",
+        "stored_user_prompt_verified": true,
+        "usage_is_lower_bound": false,
+        "evaluation": {
+          "install": 0,
+          "typecheck": 0,
+          "test": 0,
+          "build": 0,
+          "e2e": 0
+        }
+      }
     }
   ]
 }
