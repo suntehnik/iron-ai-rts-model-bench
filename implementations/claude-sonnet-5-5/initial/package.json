@@ -1,0 +1,27 @@
+{
+  "name": "robot-wars-rts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RTS с ИИ-конструктором боевых роботов и голосовым управлением (прототип по brief.md)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build --configLoader native",
+    "preview": "vite preview --configLoader native --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "node tests/e2e/run-all.mjs",
+    "balance": "node tools/balance.ts",
+    "asr-server": "/opt/web-game/venv/bin/python tools/asr_server.py"
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "5.3.1",
+    "@fontsource/rubik": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

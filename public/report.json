@@ -1,6 +1,6 @@
 {
   "experiment_id": "2026-12-21",
-  "generated_at_utc": "2026-12-22T22:33:44.365439+00:00",
+  "generated_at_utc": "2026-12-23T10:41:42.479472+00:00",
   "summary": {
     "slots": 9,
     "completed": 7,
@@ -12,10 +12,11 @@
     "billing_note": "Использованы подписки OpenCode Go, Antigravity и Codex через ChatGPT. Платный резерв OpenCode Go и дополнительные кредиты Antigravity отключены. Независимая выписка биллинга недоступна. API‑эквивалент включает частичные попытки. Пилоты в сумму не входят. Интервал учитывает неопределённый TTL записи кэша Qwen4 Max.",
     "claude_code": {
       "experiment_id": "2026-12-22-claude",
-      "completed": 2,
+      "completed": 3,
       "partial": 0,
       "opus_api_equivalent_usd": "19.7570246",
-      "sonnet_observed_api_equivalent_usd": "7.4171173"
+      "sonnet_observed_api_equivalent_usd": "7.4171173",
+      "sonnet_5_5_api_equivalent_usd": "9.4535434"
     },
     "followup_api_equivalent_usd": "9.6968979",
     "combined_api_equivalent_usd": "42.642701664",
@@ -24,7 +25,8 @@
   "independence": {
     "evidence": "Отдельные диски VM, общий снапшот брифа, макета и промпта с зафиксированными SHA‑256, ограниченная сеть. Старые игровые каталоги и рабочие деревья соседних запусков не монтировались.",
     "finding": "В доступных записях инструментов обращений к каталогам старых реализаций не обнаружено. Sonnet создал две подсессии в собственном прогоне.",
-    "limit": "Результат основан на доступных записях инструментов и конфигурации VM. Удалённые внутренние действия провайдеров вне наблюдения."
+    "limit": "Результат основан на доступных записях инструментов и конфигурации VM. Удалённые внутренние действия провайдеров вне наблюдения.",
+    "claude_sonnet_5_5": "Sonnet 5.5 через Claude Code стартовал в новой VM с пустой рабочей папкой и без данных Antigravity. Побайтовое совпадение промпта проверено по журналу сессии."
   },
   "input_hashes": {
     "brief.md": "9efaba78eafedc041c27ea132663603fb3d84bc277ea227665a0aa5741eaea46",
@@ -38,7 +40,7 @@
     "Исполнены тесты, поставленные авторами игр. Их сценарии различаются. Полная рубрика 100 баллов, баланс матча, качество визуала и отдельная сквозная проверка тактики в общей методике не оценены. Итоговый рейтинг не выводится."
   ],
   "publication_notes": [
-    "В реестре доступны девять браузерных игр. В серии 21 декабря у Sonnet 5.5 сохранился частичный код, а Opus 5.5 остановился до старта по квоте.",
+    "В реестре доступны десять браузерных игр. В серии Antigravity у Sonnet 5.5 сохранился частичный код, а Opus 5.5 остановился до старта по квоте. Sonnet 5.5 завершил отдельный прогон через Claude Code.",
     "Для Astra и Sol реестр открывает версии после обратной связи. Метрики и выводы основного сравнения относятся к первым попыткам.",
     "Firebase Hosting обслуживает статические файлы. Локальные Vosk, WebSocket и серверная озвучка доступны при запуске соответствующих оригинальных проектов; в публикации опирайтесь на текстовый ввод. Web Speech зависит от браузера.",
     "Контрольные метрики используют тарифы, зафиксированные в эксперименте. API-эквивалент — оценка объёма работы, фактическое списание по выписке осталось неизвестным."
@@ -508,6 +510,52 @@
         }
       },
       "journal": "journals/claude-sonnet-5-6/index.html"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5 (Claude Code)",
+      "slug": "claude-sonnet-5-5",
+      "status": "completed",
+      "route": "claude-code",
+      "game_title": "Роботы-стенка",
+      "voice": "Текстовый ввод · голос зависит от браузера, локальный Vosk требует сервера",
+      "game": "games/claude-sonnet-5-5/index.html",
+      "preview": "previews/claude-sonnet-5-5.png",
+      "comparison_eligible": false,
+      "initial": {
+        "active_seconds": 5146.95351,
+        "total_observed_tokens": 29196064,
+        "api_equivalent_usd": "9.4535434",
+        "api_tariff_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "observation": "Независимая VM воспроизвела офлайн-установку, проверку типов, сборку, 25 модульных тестов и 5 сквозных сценариев Chromium. Тест Vosk подтвердил, что аудио доходит от браузера до распознавателя и возвращается текст. Расшифровка эталонной записи оказалась неточной. Баланс поздних уровней по отчёту агента не подтверждён. Внешний LLM проверялся с локальной заглушкой, вражеские генералы используют правила.",
+        "stored_user_prompt_verified": true,
+        "usage_is_lower_bound": false,
+        "evaluation": {
+          "install": 0,
+          "typecheck": 0,
+          "test": 0,
+          "build": 0,
+          "e2e": 0
+        },
+        "additional_spend_limit_usd": 0,
+        "quota_at_finish": {
+          "provider_five_hour_utilization_fraction": 0.61,
+          "overage_status": "rejected",
+          "is_using_overage": false
+        },
+        "isolation": {
+          "fresh_vm": true,
+          "empty_workdir_at_launch": true,
+          "previous_session_history_in_vm": false,
+          "antigravity_profile_in_vm": false,
+          "inputs_read_only": true,
+          "prompt_sha256": "8c462e4d3132d440d5387b585fb9fdf9c304034db9b5aadb1432971e12dc8eae",
+          "prior_experiment_references_found_in_tool_calls": 0,
+          "tool_call_scan_scope": "Литеральные упоминания Antigravity и известных каталогов предыдущих прогонов в параметрах вызовов инструментов."
+        }
+      },
+      "date_label": "22–23 декабря",
+      "journal": "journals/claude-sonnet-5-5/index.html"
     }
   ]
 }

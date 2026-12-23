@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Роботы-стенка · Robot Wall RTS</title>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <canvas id="game" data-testid="game-canvas"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar" class="panel" data-testid="topbar"></div>
+    <div id="topright">
+      <div id="coinbtn" class="panel" data-testid="coin-panel"></div>
+      <div id="controls" class="panel"></div>
+    </div>
+    <div id="coindetail" class="panel hidden" data-testid="coin-detail"></div>
+    <div id="banner" class="hidden" data-testid="banner"></div>
+
+    <div id="minimap-wrap" class="panel"><canvas id="minimap" width="240" height="144" data-testid="minimap"></canvas></div>
+
+    <div id="center" class="panel">
+      <div id="tabs"></div>
+      <div id="tabbody"></div>
+    </div>
+
+    <div id="log" class="panel" data-testid="log"></div>
+
+    <div id="designer" class="panel" data-testid="designer">
+      <div id="confirm" class="hidden" data-testid="confirm-card"></div>
+      <div id="dz-top">
+        <canvas id="dz-preview" width="150" height="120"></canvas>
+        <div id="dz-bars"></div>
+      </div>
+      <div id="dz-agent">
+        <div id="portrait"></div>
+        <div id="dz-voice">
+          <div id="dz-row">
+            <button id="mic" data-testid="mic" title="mic"></button>
+            <canvas id="wave" width="70" height="30"></canvas>
+            <div id="bubble" data-testid="bubble"></div>
+          </div>
+          <form id="cmdform" autocomplete="off">
+            <input id="cmdinput" data-testid="cmd-input" type="text" />
+            <button id="cmdsend" type="submit" data-testid="cmd-send">➤</button>
+          </form>
+        </div>
+      </div>
+      <div id="parts" data-testid="parts"></div>
+      <div id="picker" class="panel hidden" data-testid="picker"></div>
+    </div>
+  </div>
+
+  <div id="start" class="screen" data-testid="start-screen"></div>
+  <div id="endmodal" class="screen hidden" data-testid="end-modal"></div>
+  <div id="tooltip" class="hidden"></div>
+</body>
+</html>

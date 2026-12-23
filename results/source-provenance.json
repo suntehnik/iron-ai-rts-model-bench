@@ -70,5 +70,11 @@
     "stage": "initial",
     "published_files": 67,
     "source_archive_sha256": "004791fdec33f0f62d3eb73c5a25ef91854af454c29e6f500c18703f7c19e4a7"
+  },
+  {
+    "implementation": "claude-sonnet-5-5",
+    "stage": "initial",
+    "published_files": 47,
+    "source_archive_sha256": "e54ab398db640167e7ec9bfccd175b8a4affa7cf7bcec6778ce10a811ddaecb5"
   }
 ]
