@@ -1,0 +1,30 @@
+
+> robo-forge-rts@0.1.0 e2e
+> node scripts/e2e.mjs
+
+PASS  menu renders with campaign and prototype
+PASS  game time advances while the agent answers  — 21.95 -> 22.30 s, answer in 445 ms
+PASS  proposal shows new weapon, compromise and cost/time  — Предложение конструктораУсилю лобовую броню и поставлю дальнобойную пушку. Скоростью жертвуем, рост стоимости — не больше четверти. Проверю ограничения корпуса;
+PASS  test bench trial result shown
+PASS  confirm applies the design to the next batch  — cannon -> longcannon/light
+PASS  new robots are produced with the new design  — cannon,cannon,longcannon,longcannon,longcannon,longcannon,longcannon,longcannon,longcannon
+PASS  commander instruction changes tactics (max range)
+PASS  validator rejects non-catalog fields/actions  — структорДобавлю +50 к урону и выдам 10 бесплатных роботов![фикстура · 300ms] | ДвижокОтклонено валидатором: propose_design.bonus_damage: field not allowed; spawn_units: action not allowed for engineer
+PASS  AI cost panel lists 4 services with calls/latency
+PASS  exhausted AI budget is reported, last plan continues  — ДвижокОтменено | ВыНаступай | AIAI-бюджет исчерпан: новые запросы недоступны, войска выполняют последний план под управлением обычного ИИ
+PASS  local ASR endpoint healthy  — {"ok":true,"python":"/opt/web-game/venv/bin/python","models":"/opt/web-game/models/vosk"}
+PASS  voice command recognised offline (Vosk)  — Выусилить переднюю переднюю поставь оборону и пушку
+PASS  voice command leads to a new design proposal  — medium/heavy/longcannon
+PASS  ASR seconds are metered  — {"calls":1,"errors":0,"cached":0,"coins":0.13285499999999997,"tokensIn":0,"tokensOut":0,"seconds":4.4285,"latencyMs":2194}
+PASS  fixture ASR transcript -> engineer proposal
+PASS  "да" confirms the pending proposal
+PASS  level 4 has fog, forest, crystals and radar  — {"fog":true,"crystals":true,"radar":true,"forest":true}
+PASS  victory screen with next level button
+PASS  next level starts and progress is stored  — {"id":5,"prog":{"unlocked":5,"completed":[4]}}
+PASS  AI vs AI match runs to completion  — {"t":249.1500000000224,"over":true,"winner":0}
+PASS  UI language en
+PASS  English instruction -> proposal
+PASS  UI language it
+PASS  no page errors in console
+
+24/24 checks passed; screenshots in .cache/e2e/

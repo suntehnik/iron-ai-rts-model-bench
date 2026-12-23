@@ -1,0 +1,40 @@
+
+> robo-forge-rts@0.1.0 test
+> node scripts/run-tests.mjs
+
+✔ stats: heavier robot with the same drive is slower; deploy rule for long cannon (2.18654ms)
+✔ validation: volume, power, stability and module limits (0.688299ms)
+✔ resolver: brief example honours the +25% cost cap with a concrete compromise (13.119608ms)
+✔ resolver: without cost cap the requested parts are applied exactly (0.192776ms)
+✔ resolver: "more armour, less speed" raises durability (6.311573ms)
+✔ resolver: impossible light chassis + long cannon is replaced by a valid design (9.345663ms)
+✔ validator rejects unknown fields and actions from a misbehaving model (1.07305ms)
+✔ validator: role separation and enum checks (0.307102ms)
+✔ router sends design wishes to the engineer and orders to the commander (1.189575ms)
+✔ offline interpreter produces valid structured actions in ru/en/it (5.063366ms)
+✔ voice fixture transcript matches the engineer fixture (0.59635ms)
+✔ end-to-end (fixtures): brief instruction -> proposal -> confirm -> next batch uses new design, old robots keep theirs (295.364416ms)
+✔ tactics instruction is applied immediately and can be undone (9.260105ms)
+✔ metering: retry after a service error charges once; cache hits are free (85.695411ms)
+✔ metering: exhausted match limit blocks new AI requests, last plan keeps running (6.304619ms)
+✔ rate limit: a second request inside the interval is queued, not executed (5.682425ms)
+✔ agent context fits a 4096-token on-device model (178.315919ms)
+✔ map generator: 6-wide connectivity between HQs and to all deposits on every level (43.915373ms)
+✔ map generator: early levels are point-mirrored, deterministic per seed (27.985395ms)
+✔ navigation: heavy chassis cannot pass a gap that a light chassis can (9.744201ms)
+✔ fog of war: forest blocks line of sight, rocks do not (0.215399ms)
+✔ fog of war: enemy units are only visible inside vision (4.735296ms)
+✔ economy: harvesters bring metal; components are assembled from metal (109.761241ms)
+✔ construction: worker builds a turret; cancelling a frame refunds 75% (172.555982ms)
+✔ construction: progress pauses without a worker and resumes with a new one (193.798691ms)
+✔ determinism: same seed and AI give identical state (923.269565ms)
+✔ test bench: design changes matter in combat (counter design wins) (19.344074ms)
+✔ plan application goes through engine validation (4.542178ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2246.253994

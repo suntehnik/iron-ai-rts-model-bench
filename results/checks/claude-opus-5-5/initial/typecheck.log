@@ -1,0 +1,3 @@
+
+> robo-forge-rts@0.1.0 typecheck
+> tsc --noEmit

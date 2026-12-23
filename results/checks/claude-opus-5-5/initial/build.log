@@ -1,0 +1,56 @@
+
+> robo-forge-rts@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.47 kB │ gzip:  0.34 kB
+dist/assets/russo-one-latin-ext-400-normal-CezFp_e4.woff2    4.34 kB
+dist/assets/russo-one-cyrillic-400-normal-BXZIn0h3.woff2     4.49 kB
+dist/assets/rubik-hebrew-400-normal-Dp0lvSRB.woff2           5.32 kB
+dist/assets/rubik-hebrew-500-normal-B_5jqoVI.woff2           5.41 kB
+dist/assets/rubik-hebrew-600-normal-CpCbvE17.woff2           5.46 kB
+dist/assets/russo-one-latin-ext-400-normal-BssN3Pxm.woff     5.91 kB
+dist/assets/russo-one-cyrillic-400-normal-rRbrNFRA.woff      6.28 kB
+dist/assets/rubik-cyrillic-ext-400-normal-D-KNTwvG.woff2     6.31 kB
+dist/assets/rubik-cyrillic-ext-600-normal-vwfZBdfm.woff2     6.39 kB
+dist/assets/rubik-cyrillic-ext-500-normal-DVRnamQw.woff2     6.49 kB
+dist/assets/rubik-hebrew-400-normal-BQDoxs6C.woff            6.76 kB
+dist/assets/rubik-hebrew-500-normal--anb7y8_.woff            6.83 kB
+dist/assets/rubik-hebrew-600-normal-BGAyptFf.woff            6.87 kB
+dist/assets/russo-one-latin-400-normal-BfOuQF9V.woff2        7.34 kB
+dist/assets/rubik-cyrillic-400-normal-C5G8_8ug.woff2         7.87 kB
+dist/assets/rubik-cyrillic-600-normal-AdySaCq0.woff2         7.90 kB
+dist/assets/rubik-cyrillic-500-normal-Didq2w9O.woff2         7.92 kB
+dist/assets/rubik-cyrillic-ext-400-normal-CTkTGo13.woff      8.18 kB
+dist/assets/rubik-cyrillic-ext-600-normal-BH0SVxfR.woff      8.28 kB
+dist/assets/rubik-cyrillic-ext-500-normal-CnfIzV8i.woff      8.32 kB
+dist/assets/rubik-cyrillic-400-normal-D5R8xuhl.woff          9.88 kB
+dist/assets/rubik-cyrillic-600-normal-CtS_KWzi.woff          9.89 kB
+dist/assets/rubik-cyrillic-500-normal-BH_pkKR0.woff          9.92 kB
+dist/assets/russo-one-latin-400-normal-CosRecV9.woff        10.12 kB
+dist/assets/rubik-latin-ext-400-normal-BtzQ7olK.woff2       10.63 kB
+dist/assets/rubik-latin-ext-600-normal-DPvxRCiz.woff2       10.80 kB
+dist/assets/rubik-latin-ext-500-normal-CKoAoPpD.woff2       10.85 kB
+dist/assets/rubik-latin-ext-400-normal-E7wwwcV8.woff        13.73 kB
+dist/assets/rubik-latin-ext-600-normal-DCdMT6U0.woff        13.92 kB
+dist/assets/rubik-latin-ext-500-normal-BUryUc8T.woff        13.93 kB
+dist/assets/rubik-arabic-400-normal-B6c_9tGI.woff2          17.40 kB
+dist/assets/rubik-arabic-600-normal-q6c7POk1.woff2          17.49 kB
+dist/assets/rubik-arabic-500-normal-soGt7v5W.woff2          17.69 kB
+dist/assets/rubik-latin-400-normal-j0pmKyiQ.woff2           18.93 kB
+dist/assets/rubik-latin-500-normal-1os41rQk.woff2           19.03 kB
+dist/assets/rubik-latin-600-normal-7iWW07_k.woff2           19.06 kB
+dist/assets/rubik-arabic-400-normal-Dci85dQr.woff           22.30 kB
+dist/assets/rubik-arabic-600-normal-DM3TNo7p.woff           22.33 kB
+dist/assets/rubik-arabic-500-normal-DNk3Rzpj.woff           22.45 kB
+dist/assets/rubik-latin-400-normal-BV1Ho3GG.woff            23.92 kB
+dist/assets/rubik-latin-500-normal-LZYVHeqz.woff            24.21 kB
+dist/assets/rubik-latin-600-normal-Bd1rsTk4.woff            24.21 kB
+dist/assets/index-CO3furXR.css                              17.49 kB │ gzip:  4.13 kB
+dist/assets/index-CVTa_8B7.js                              186.82 kB │ gzip: 66.56 kB
+
+✓ built in 204ms
