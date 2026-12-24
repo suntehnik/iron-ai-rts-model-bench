@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment materials · RTS Experiment</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../catalog.css"><!-- locale:start --><link rel="alternate" hreflang="ru" href="../materials.html"><link rel="alternate" hreflang="en" href="materials.html"><link rel="alternate" hreflang="it" href="../it/materials.html"><link rel="alternate" hreflang="x-default" href="../materials.html"><script src="../locale.js" defer></script><!-- locale:end --></head>
+<body class="materials-layout"><header class="top"><div class="top-inner"><a class="brand" href="index.html">RTS Experiment</a>
+<nav aria-label="Navigation"><a href="materials.html">Materials</a><a href="../journals/index.html">Session logs</a><a href="report.html">Report</a><a href="https://github.com/suntehnik/iron-ai-rts-model-bench">GitHub</a></nav><!-- locale:start --><nav class="language-switch" aria-label="Language"><a data-language-link href="../materials.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a><a data-language-link href="materials.html" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a data-language-link href="../it/materials.html" hreflang="it" lang="it" aria-label="Italiano">IT</a></nav><!-- locale:end --></div></header>
+<main class="report materials-page">
+<h1>Experiment materials</h1>
+<p>The brief, mockup, and shared prompt from the December 21, 2026 run.</p>
+<p>The brief and prompt below are translations. The original Russian files were used in the experiment.</p><nav class="material-links" aria-label="Experiment materials"><a href="#brief">Brief</a><a href="#mockup">Mockup</a><a href="#prompt">Prompt</a></nav>
+<section id="brief" aria-labelledby="brief-heading"><div class="section-head"><h2 id="brief-heading">Game brief</h2><a href="materials/brief.md" download>Download Markdown</a> <a href="../materials/brief.md" lang="en" download>Russian original</a></div>
+<article class="brief-text"><h3>Game brief: A Warcraft-like RTS with AI agents commanding combat robots and voice control</h3>
+<p><em>Real-time strategy game concept · version 0.1 · working title pending</em></p>
+<h4>1. Concept</h4>
+<p>A real-time strategy game in a cartoon isometric style. The player gathers resources, develops a base, and uses voice instructions to direct GenAI agents that design and produce combat robots. Robots automatically engage in large head-to-head battles. The goal is to break through the enemy's defenses and take their base.</p>
+<p>The core experience is devising an engineering solution, seeing it built into a new batch of robots, and testing it in battle. Victory depends on the economy, timely design changes, and understanding trade-offs.</p>
+<p><a href="#mockup">Game mockup</a></p>
+<p>The GenAI agents are large language models. The game sends them current tactical information over the network and receives instructions for changing the game state to pursue victory.</p>
+<p>The player directs the game through spoken or typed instructions that the LLM converts into game commands.</p>
+<p>This document describes the concept. The resources, parts, and MVP scope below are proposals for testing it.</p>
+<h4>2. Player role and gameplay loop</h4>
+<p>The player sets production, engineering, and combat goals, allocates resources, and adjusts instructions to AI agents during real-time combat. Directly micromanaging individual units is outside the core gameplay loop.</p>
+<p>Match loop: set up mining → produce an initial batch → watch the battle → identify a weakness → have the player or LLM specify a design or behavior change → produce another batch → push the front forward → take the enemy base.</p>
+<p>Design changes apply to future batches. Existing units keep their equipment. Decisions therefore have a cost and take time to affect the battle.</p>
+<h4>3. Resource economy</h4>
+<p>Gathering happens on the map. Worker robots collect raw materials and bring them back to base. Expanding the economy requires territory and protection for workers. The proposed minimum is:</p>
+<p>Metal comes from resource sites and wreckage. It pays for hulls, armor, and buildings.</p>
+<p>Components are made from metal. They pay for engines, weapons, sensors, and specialized modules.</p>
+<p>Electric power is the capacity of the base's generators. It limits how much mining, manufacturing, and repair can run at once. Base power and an individual robot's power supply are separate.</p>
+<p>Decisions include building more workers or a larger army, opening a new factory or improving a model, and mining safely near base or competing for central deposits. Salvaging metal from wrecks makes battlefield control more valuable.</p>
+<h4>4. Robot design constraints</h4>
+<p>Resources pay for manufacturing. Physical constraints still apply. Maximizing armor, range, firepower, and speed at once must have significant consequences.</p>
+<p>Mass. Armor, weapons, and modules add weight. With the same drivetrain, a heavier vehicle moves and accelerates more slowly.</p>
+<p>Power. The engine, weapons, and equipment must fit within the power supply's capacity.</p>
+<p>Volume. The hull has limited room for the engine, ammunition, battery, and cooling.</p>
+<p>Heat. Sustained fire and heavy equipment use can cause overheating. Cooling takes space and adds mass.</p>
+<p>Stability. Heavy weapons require a suitable chassis. Some mounts can fire only after stopping or deploying.</p>
+<p>Production. A complex vehicle costs more and takes longer to build. One heavy unit should be weighed against several simpler units that can arrive earlier.</p>
+<p>For example, reinforced armor and a heavy long-range gun improve survivability and firepower but reduce speed. A stronger engine takes resources, space, and power, so it comes with trade-offs.</p>
+<h4>5. GenAI agents and voice instructions</h4>
+<p>The production agent acts as a designer. It translates player requests into a valid robot configuration, checks constraints, explains the effects, and manages batch production.</p>
+<p>The combat agent handles tactics, formation, engagement range, target selection, and retreat conditions.</p>
+<p>The game engine executes these plans in a deterministic loop.</p>
+<p>Example command: “Reinforce the front armor and fit a long-range gun. You can sacrifice speed, but keep the cost increase at or below 25%.”</p>
+<p>Example reply: “I’ll reinforce the front armor and replace the weapon. The unit will be slower, and the cost will stay within your limit. The new configuration will go into the next batch.” This illustrates the interaction. The figures are not a balance calculation.</p>
+<p>Before production starts, the player sees a short confirmation, the changes to stats, the cost, and the build time. For conflicting requirements, the agent proposes a specific compromise. Players can cancel or clarify a command and can type instead of speaking.</p>
+<p>The LLM chooses from permitted parts and actions. The game calculates stats, validates the design, and runs combat. The model has no authority to assign arbitrary bonuses or control individual robots frame by frame.</p>
+<p>Players can also issue combat orders such as “advance” or “attack from long range.” The LLM converts them into a deterministic configuration for robots in the field, which the game engine executes.</p>
+<h4>6. Combat, territory, and victory</h4>
+<p>Armies advance automatically and clash at the front. Designs should have visible strengths and weaknesses. Heavy units hold the line, fast units flank and threaten mining, and long-range units need cover.</p>
+<p>Resource sites between bases tie combat to the economy. Advancing opens up new sources of materials, and the expanded territory needs protection.</p>
+<p>The goal is to take the enemy base. A verifiable prototype condition is to destroy the main command center. Capturing it remains an open option.</p>
+<h4>7. Visual direction and interface</h4>
+<p>Use a cartoon isometric perspective with the readability of classic RTS games such as Warcraft. Use big silhouettes, exaggerated proportions, distinctive robots, and recognizable buildings. The concept art shows a flat arena without hills, rocks, elevation changes, or decorative terrain.</p>
+<p>Factions are distinguished by color. Armor, chassis type, and weapons are visible on the model, so upgrades change its appearance. Agent lines and designs can be humorous while keeping commands clear.</p>
+<p>The interface shows resources, base power, a minimap, mining, and factory queues. The design panel includes the agent's portrait, microphone, recognized command, model preview, and before-and-after stats.</p>
+<h4>8. Proposed first prototype</h4>
+<p>One flat map, two bases, and one player against a simple AI opponent. Include miners, metal, and electricity. Components can come after the core loop has been tested. Include one factory and one voice-controlled design agent.</p>
+<p>Use a small set of parts: light and heavy chassis, several types of armor, close- and long-range weapons, and two drivetrains. Units advance automatically, are built in batches, and visibly change as their designs change.</p>
+<p>The prototype should demonstrate that the player can gather and spend resources, a voice order yields a clear new design, and the change has a visible effect in battle that helps the player move toward victory.</p>
+<p>Free-form geometry generation, arbitrary behavioral code from the model, a complex research tree, campaigns, and multiplayer PvP are outside this first prototype.</p>
+<h4>9. Evaluation criteria and open decisions</h4>
+<p>Observe whether the player understands why they lost and can describe a useful change in ordinary speech. Check whether the result matches the command, whether the engineering compromise is visible without a long report, and whether waiting for the agent disrupts the pace.</p>
+<p>Check for a single dominant design, an advantage from spamming excessively cheap robots, and situations where losing mining makes recovery impossible.</p>
+<p>Open decisions include destroying or capturing the base, the degree of tactical control, batch sizes, pre-production trials, limits on agent spending, match length, the engine platform, and how to connect the voice model.</p>
+<h4>10. Monetization and AI compute costs</h4>
+<p>Players top up a balance of in-game coins, which are spent on actual use of AI services. This payment balance is separate from the metal, components, and power collected in a match. The mechanic needs neither cryptocurrency nor a blockchain.</p>
+<h5>What coins pay for</h5>
+<p>Combat-agent inference covers interpreting orders, choosing tactics, and revising decisions after significant events in battle.</p>
+<p>Production-agent inference covers design changes, batch planning, allocating production resources, and updating queues within the player's authorization.</p>
+<p>Automatic speech recognition (ASR) converts the player's speech to text.</p>
+<p>Text-to-speech (TTS) produces spoken confirmations, proposals, and important messages.</p>
+<p>The proposed calculation converts the cost of agent input and output text and of recognized and synthesized audio into coins using published rates. Set the exchange rate, markup, top-up packages, and minimum charge after measuring the cost of a typical match.</p>
+<h5>Models and short context</h5>
+<p>Use fast, inexpensive models such as a suitable Qwen model. The brief leaves the exact model and its performance open. Selection criteria include latency, cost, multilingual instruction following, and reliable structured game actions. ASR and TTS can use separate specialized models.</p>
+<p>Each agent receives only its role, current player instructions, available actions, a compact summary of the units or production it manages, and recent significant events. The game keeps long-term state. Outdated information is replaced, and prior events are summarized instead of passing the complete match history or frame-by-frame telemetry.</p>
+<p>Call agents on new orders and significant events, subject to rate limits. The game AI carries out the current plan between calls. Movement, firing, and physics require no per-frame inference. Limit plan revisions, context size, and response length. Repeated standard responses may be cached.</p>
+<h5>Spend visibility and prototype evaluation</h5>
+<p>The interface shows the coin balance, match spending, and a breakdown across the four services. Players set a per-match AI budget that includes autonomous calls. If the balance is too low, the game warns the player in advance that new AI calls will be unavailable and offers to continue the last valid plan using the ordinary game AI.</p>
+<p>Apply the same limit on AI decision frequency to both sides. A higher coin balance should not automatically buy more frequent tactical decisions. Service errors and technical retries must not lead to double charging for the same result.</p>
+<p>Record input and output tokens, ASR and TTS duration, call counts, and latency per service. Check the cost of a match, coin usage, voice-command latency, and behavior when the limit is reached. Use a test balance until actual payments can be added after validating the spending model.</p>
+<p>Open decisions include coin value and packages, starting balance, charges for unsuccessful calls, whether AI opponents are included, the target match cost, and acceptable latency. Prices and model specifications are still open.</p>
+<h4>11. Second phase: levels, terrain, and buildings</h4>
+<p>Turn a single match into a campaign. Each win unlocks a more challenging level with a stronger opponent, a more complex map, and a new mechanic for the player. Add forests, rocks, swamps, fog of war, structures built by miners, and rare crystals.</p>
+<p>Terrain revises the flat-arena decision in section 7. Keep a flat arena for the design test bench.</p>
+<h5>Terrain</h5>
+<p>Forests block robots, workers, vision, and direct fire. Artillery can fire over a forest at a target spotted by an ally. Forests cannot be destroyed in this phase.</p>
+<p>Rocks are impassable and allow vision and fire through them. An enemy behind rocks stays visible, and artillery can use rocks as protection against close combat.</p>
+<p>Swamps slow units to ×0.5 speed, or ×0.4 for heavy chassis. They allow vision. Players choose between a short slow route and a longer fast one, and workers haul ore more slowly through swamps.</p>
+<p>The map is a 100×60 grid with one game unit per cell. Each cell records its type and distance to the nearest obstacle. A heavy chassis cannot use passages intended for light units. Robots take a clear straight route when available. Otherwise, A* accounts for swamps, while precomputed flow fields guide units toward shared targets such as HQs, rally points, and deposits.</p>
+<p>A seeded generator checks that HQs are connected to each other and to all deposits by passages at least six cells wide. It cuts corridors where necessary. Early maps are mirrored. Later maps are asymmetric in the enemy's favor.</p>
+<h5>Fog of war and scouting</h5>
+<p>Each side sees through its own units and buildings. Vision radii are 24 for light chassis, 20 for medium, 18 for heavy, 18 for buildings, and 24 for HQs. A radar module multiplies vision by 1.3. Forests block line of sight. Rocks and swamps do not.</p>
+<p>A new enemy model is recorded only when directly visible. Fire requires a visible target. Direct fire also requires line of sight from the firing unit.</p>
+<p>Commander agents see observations and time of last contact instead of an exact enemy unit count. Rule-based AI uses the same information.</p>
+<p>The player always sees terrain and buildings. Enemy vehicles appear only within vision, and unexplored areas are darkened. Spectators in AI-versus-AI mode see the entire map.</p>
+<h5>Campaign and difficulty</h5>
+<p>A win unlocks the next level. A loss offers a retry. Unlocked levels can be selected on the start screen, and progress is saved in the browser.</p>
+<p>Difficulty comes from enemy income (the metal its workers deliver), allowed chassis, HQ garrison and durability, map layout, and the general's doctrine, added as one line in the briefing. The garrison defends its base and stays out of attacks. Both sides have the same LLM decision frequency under section 10. Starting with an extra worker or a second factory would give the enemy too large an advantage, so the campaign starts without them.</p>
+<p>Level 1, “Training Grounds.” Groves near the map edges. The enemy uses light chassis only, with ×0.7 income.</p>
+<p>Level 2, “Woodland.” Forest divides the center into three corridors. The enemy gains medium chassis and ×0.85 income. The player gains the turret.</p>
+<p>Level 3, “Marshes.” Swamp and forest in the center. Enemy income is ×0.95. The player gains the repair dock.</p>
+<p>Level 4, “Thicket.” Dense forest and central crystals. The enemy gains all chassis and ×1.0 income. The player gains radar and crystals.</p>
+<p>Level 5, “Gorge.” Rocky ridges and an enemy base behind a forest wall with one gate. Enemy income is ×1.1, with a two-unit garrison and a defensive doctrine. The player gains the forward drop-off.</p>
+<p>Level 6, “Fortress.” A forest wall in front of the enemy base. Enemy income is ×1.05. An artillery turret guards the HQ, which has ×1.25 durability. Tier-two parts now require a lab. The player gains the lab.</p>
+<p>Level 7, “Last Stand.” An asymmetric map favoring the enemy. Enemy income is ×1.15, with a three-unit garrison, ×1.25 HQ durability, and an aggressive doctrine.</p>
+<p>Level 8 and beyond, endless mode. Each level has a fresh map. Enemy income rises by 5% per level and the garrison grows. The enemy gains a second factory from the fourth endless level.</p>
+<p>Each level introduces one new mechanic. Values were tuned in headless matches with a rule-based commander playing for the player. The intended results are wins in most level 1 matches and about one in ten level 7 matches. AI-versus-AI mode can use any level's map without giving either side a handicap.</p>
+<h5>Construction by workers</h5>
+<p>A worker builds each structure and stops mining for the duration. Resources are deducted on order and a foundation appears. The game assigns the nearest worker carrying the least cargo, which the worker unloads after building. Work progresses only while the worker is at the foundation. The worker returns to mining after completion.</p>
+<p>Lost gathering is part of the effective cost. A worker brings in about 5 metal per second. A factory costs roughly 120–150 metal on top of its price in lost gathering, and forward buildings cost more because of travel time.</p>
+<p>If fired upon, the worker retreats to HQ. Construction pauses and the foundation keeps its progress. If a worker is destroyed, the game assigns another one. Enemies can destroy an unfinished foundation. With no workers, construction waits. The HQ still issues a free worker if none remain.</p>
+<p>Power does not affect construction speed, so a powerless base can build a generator. Limit construction to two concurrent projects. Two workers can build one structure at ×1.6 speed, at the cost of twice the lost gathering. Cancelling a foundation refunds 75% of the price.</p>
+<p>Starting buildings and late-level enemy fortifications are already built. The worker construction rules also apply to new factories and generators.</p>
+<h5>New buildings</h5>
+<p>Buildings go on plots, with about eight at the base and two to four forward plots near contested deposits and passages. The map generator places them. Players build from the production panel. The engineer agent receives an action with a building type and a location: base, forward, north, or south.</p>
+<p>Turret. Automatic defense, range 15, about 35 damage per second. Costs 120 metal and 30 components. Uses 20 kW.</p>
+<p>Repair dock. Repairs outside the HQ at 25 HP per second. Units retreating according to plan head to the nearest dock. Costs 140 metal and 20 components. Uses 60 kW while repairing.</p>
+<p>Radar tower. Vision 40, also blocked by forests. Agent briefings show the exact enemy army size and the model its factory is assembling. Costs 160 metal, 40 components, and 20 crystals. Uses 40 kW.</p>
+<p>Forward drop-off. Ore delivery closer to distant deposits. Trips are shorter, with greater exposure to attack. Costs 180 metal and uses 10 kW.</p>
+<p>Lab. Unlocks tier-two parts during the match: plasma, railgun, and reactive armor. Costs 250 metal, 80 components, and 40 crystals. Uses 50 kW.</p>
+<p>Artillery turret. Fires over forests at spotted targets within range 28. Costs 220 metal, 60 components, and 30 crystals. It uses 40 kW and initially appears only on the enemy side at level 6 and above.</p>
+<p>The first group includes the turret, repair dock, radar, and drop-off. The second includes the lab and artillery turret.</p>
+<h5>Crystals</h5>
+<p>Metal and components remain the main resources. Crystals appear at level 4 as a rare reward for map control. Two deposits sit in the center between contested metal sites. There are none in safe areas.</p>
+<p>The same workers gather crystals at half speed and carry 25 per trip. If stocks drop below a target reserve, some workers switch to crystal mining automatically. The player or engineer agent sets the reserve.</p>
+<p>Crystals are required for tier-two parts (10–25 units), heavy chassis (20), and the buildings listed above. Basic items still cost metal and components, so levels 1–3 play as before.</p>
+<h5>Agents and interface</h5>
+<p>Russian and English agent prompts gain one line about the map, intelligence on what was seen and when, available buildings, crystal stocks, and the general's level doctrine. The parts catalog adds one field per part to fit an on-device model's 4,096-token context.</p>
+<p>Rule-based AI builds turrets and docks according to the level and uses observed information only. The tactician protects builders as it does miners.</p>
+<p>The interface adds a level selector, level number and crystals in the top bar, new building buttons and foundation status in the production panel, a “Next level” button on the victory screen, and terrain and fog on the minimap. All UI strings are translated into Russian, English, and Italian.</p>
+<h5>Implementation order</h5>
+<ol>
+<li>Terrain and navigation: grid, forest and rocks, pathfinding, map generation, tree and rock rendering, and minimap.</li>
+<li>Fog of war: vision, line-of-sight targeting, artillery at spotted targets, agent intelligence, and map shading.</li>
+<li>Campaign: levels, progress, screens, enemy modifiers, swamps, and the general's doctrine.</li>
+<li>Worker construction for all buildings, including factories and generators.</li>
+<li>First group of buildings and building plots.</li>
+<li>Crystals, lab, and artillery turret.</li>
+<li>Balance: headless matches with rule-based AI at each level, followed by live matches using LLMs.</li>
+</ol>
+<p>Deliver each step as a separate change that leaves the game playable.</p>
+<h5>Risks</h5>
+<p>Units getting stuck and pathfinding overhead. Mitigations include distance-to-obstacle maps, flow fields, replanning when stuck, and passages at least six cells wide.</p>
+<p>Growing agent context, particularly on iOS. Use a one-line map description and one extra field per part.</p>
+<p>Existing balance tests assume a flat map. Keep that map for those tests and the design test bench.</p>
+</article></section>
+<section id="mockup" aria-labelledby="mockup-heading"><div class="section-head"><h2 id="mockup-heading">Visual mockup</h2><a href="../materials/mockup.png" download>Download PNG</a></div>
+<a class="mockup-preview" href="../materials/mockup.png" aria-label="Open full-size mockup"><img src="../materials/mockup.png" alt="Original interface mockup for the browser strategy game" width="1672" height="941" loading="lazy"></a></section>
+<section id="prompt" aria-labelledby="prompt-heading"><div class="section-head"><h2 id="prompt-heading">Shared prompt</h2><a href="materials/prompt.txt" download>Download TXT</a> <a href="../materials/prompt.txt" lang="en" download>Russian original</a></div>
+<pre tabindex="0"><code>Implement a browser game based on /inputs/brief.md and use /inputs/mockup.png as the visual mockup. You have up to 5 hours of active work, including testing the game. First get the prototype in section 8 working, then use the remaining time on the features in section 11. Follow section 5: voice and text instructions control robot design and tactics, while the engine validates and executes structured actions. Use fixed responses instead of network calls to test the LLM interface in an isolated environment. Work in /work. Use the declared local tools and dependencies. Save the source code, assets used, lockfiles where applicable, and a README with commands to run and test the game. In your final message, state what works, what you tested, and which features remain unfinished.</code></pre></section>
+</main></body></html>

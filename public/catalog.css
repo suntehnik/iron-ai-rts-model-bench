@@ -131,3 +131,13 @@ tr[data-game] .action::after { content: ' ↗'; }
   .hero img { display: none; }
   .page-foot { align-items: flex-start; }
 }
+
+.top:has(.language-switch) { height: auto; min-height: 4.5rem; }
+.top-inner:has(.language-switch) { min-height: 4.5rem; flex-wrap: wrap; gap: .6rem 1rem; padding-block: .75rem; }
+.top .language-switch { gap: .4rem; margin-inline-start: auto; }
+.language-switch a { border: 1px solid transparent; border-radius: .3rem; padding: .2rem .35rem; }
+.language-switch a[aria-current="page"] { border-color: var(--border); color: var(--text); }
+@media (max-width: 600px) {
+  .top-inner:has(.language-switch) > nav:not(.language-switch) { flex-wrap: wrap; gap: .4rem .8rem; }
+  .top .language-switch { margin-inline-start: 0; }
+}

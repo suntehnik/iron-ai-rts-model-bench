@@ -2,6 +2,8 @@
 
 [Каталог игр](https://iron-ai-rts-model-bench.web.app/) · [Итоговый отчёт](https://iron-ai-rts-model-bench.web.app/report.html) · [Материалы](https://iron-ai-rts-model-bench.web.app/materials.html) · [Журналы](https://iron-ai-rts-model-bench.web.app/journals/index.html)
 
+[Catalog (EN)](https://iron-ai-rts-model-bench.web.app/en/) · [Catalogo (IT)](https://iron-ai-rts-model-bench.web.app/it/)
+
 В сериях 21–23 декабря 2026 года модели получили один бриф, макет и промпт. Готовы одиннадцать игр, включая «Робо-Кузню» от Claude Opus 5.5 и «Роботы-стенку» от Claude Sonnet 5.5 через Claude Code. Версии Astra и Sol после обратной связи сохранены рядом с исходными. Sonnet 5.6 завершил работу после возобновления той же сессии по окончании паузы из-за квоты.
 
 | Модель | Исходники | Демо | Сессия |
@@ -32,3 +34,5 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
 Откройте http://127.0.0.1:8080/. Игры на статическом сайте принимают текстовые команды. Доступность голосового ввода и озвучки указана на странице каждой игры.
+
+Локализованные страницы можно пересобрать командой `python3 localization/render.py public` после установки зависимостей из [localization/requirements.txt](localization/requirements.txt).
